@@ -64,8 +64,10 @@
   min-width: 0;
 }
 
-.brand:hover {
-  color: inherit;
+@media (hover: hover) {
+  .brand:hover {
+    color: inherit;
+  }
 }
 
 .brand__mark {
@@ -118,9 +120,11 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.nav-desktop a:hover,
-.nav-desktop a[aria-current] {
-  color: var(--ink);
+@media (hover: hover) {
+  .nav-desktop a:hover,
+  .nav-desktop a[aria-current] {
+    color: var(--ink);
+  }
 }
 
 .nav-desktop__indicator {
@@ -182,9 +186,12 @@
 }
 
 .nav-mobile {
-  position: fixed;
-  inset: 0;
-  top: var(--header-h);
+  /* ancorado no próprio cabeçalho: não o cobre mesmo com o aviso de conteúdo acima */
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: calc(100dvh - var(--header-h));
   background: var(--ivory);
   padding: 2rem var(--gutter) 3rem;
   overflow-y: auto;
@@ -336,8 +343,10 @@
   text-decoration: none;
 }
 
-.site-footer__nav a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .site-footer__nav a:hover {
+    text-decoration: underline;
+  }
 }
 
 .site-footer__bottom {

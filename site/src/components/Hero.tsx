@@ -2,29 +2,34 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react';
 import { hero, profile } from '../content/site';
 import { Tx } from '../lib/text';
+import { useIntroDone } from '../motion/Intro';
+import { SplitWords } from '../motion/SplitText';
 import { duration, ease, stagger } from '../motion/tokens';
 import { ArrowRight } from './Icons';
 
 export function Hero() {
   const reduce = useReducedMotion();
+  const ready = useIntroDone(); // a entrada do topo começa quando a abertura termina
   const ref = useRef<HTMLElement>(null);
-  // Único efeito ligado à rolagem no topo: a moldura se desloca levemente (parallax contido).
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const frameY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 60]);
+  // Ao sair do topo: a moldura desce devagar (parallax) e o texto sobe e esmaece (só transform/opacity).
+  const frameY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 90]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -40]);
+  const copyOpacity = useTransform(scrollYProgress, [0.35, 1], [1, reduce ? 1 : 0.35]);
 
   const line = (i: number) =>
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: '0.35em' },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: duration.slow, ease: ease.out, delay: 0.1 + i * stagger * 1.5 },
+          initial: { opacity: 0, y: '0.35em', filter: 'blur(6px)' },
+          animate: ready ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined,
+          transition: { duration: duration.slow, ease: ease.out, delay: 0.35 + i * stagger * 1.5 },
         };
 
   return (
     <section id="inicio" ref={ref} className="hero" aria-labelledby="hero-title">
       <div className="container hero__grid">
-        <div className="hero__copy">
+        <motion.div className="hero__copy" style={{ y: copyY, opacity: copyOpacity }}>
           <motion.p className="eyebrow" {...line(0)}>
             <Tx>{profile.role}</Tx>
             <span className="eyebrow__dot" aria-hidden="true" />
@@ -34,16 +39,13 @@ export function Hero() {
           <h1 id="hero-title" className="hero__title">
             {hero.headline.map((text, i) => (
               <span className="hero__line" key={i}>
-                <motion.span
-                  // Revelação por máscara: o texto permanece opaco (pintado de imediato, bom para o LCP)
-                  // e apenas sobe dentro da linha com overflow oculto.
-                  initial={reduce ? false : { y: '70%' }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: duration.slow, ease: ease.out, delay: 0.05 + i * stagger }}
-                  style={{ display: 'inline-block' }}
-                >
-                  {i === hero.headline.length - 1 ? <em>{text}</em> : text}
-                </motion.span>
+                {i === hero.headline.length - 1 ? (
+                  <em>
+                    <SplitWords text={text} play={ready} delay={i * 0.18} />
+                  </em>
+                ) : (
+                  <SplitWords text={text} play={ready} delay={i * 0.18} />
+                )}
               </span>
             ))}
           </h1>
@@ -52,8 +54,8 @@ export function Hero() {
           <motion.p
             className="hero__intro"
             initial={reduce ? false : { y: 12 }}
-            animate={{ y: 0 }}
-            transition={{ duration: duration.slow, ease: ease.out, delay: 0.2 }}
+            animate={ready ? { y: 0 } : undefined}
+            transition={{ duration: duration.slow, ease: ease.out, delay: 0.3 }}
           >
             {hero.intro}
           </motion.p>
@@ -78,14 +80,14 @@ export function Hero() {
               </div>
             ))}
           </motion.dl>
-        </div>
+        </motion.div>
 
         <motion.div className="hero__visual" style={{ y: frameY }}>
           <motion.figure
             className="arch"
             initial={reduce ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
-            animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-            transition={{ duration: duration.slower, ease: ease.out, delay: 0.2 }}
+            animate={ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
+            transition={{ duration: duration.slower, ease: ease.out, delay: 0.15 }}
           >
             {profile.portrait.src ? (
               <img
@@ -97,7 +99,7 @@ export function Hero() {
               />
             ) : (
               <>
-                <ArchArt reduce={!!reduce} />
+                <ArchArt reduce={!!reduce} ready={ready} />
                 <figcaption className="arch__caption">
                   <mark className="ph">Espaço reservado para o retrato profissional</mark>
                 </figcaption>
@@ -114,13 +116,13 @@ export function Hero() {
 }
 
 /** Composição abstrata provisória: linhas orgânicas e formas suaves, sem simbolismo clínico. */
-function ArchArt({ reduce }: { reduce: boolean }) {
+function ArchArt({ reduce, ready }: { reduce: boolean; ready: boolean }) {
   const draw = (i: number) =>
     reduce
       ? {}
       : {
           initial: { pathLength: 0, opacity: 0 },
-          animate: { pathLength: 1, opacity: 1 },
+          animate: ready ? { pathLength: 1, opacity: 1 } : undefined,
           transition: { duration: 2.2, ease: ease.out, delay: 0.6 + i * 0.25 },
         };
   return (

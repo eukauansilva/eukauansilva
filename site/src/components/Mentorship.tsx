@@ -1,3 +1,5 @@
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { useRef } from 'react';
 import { mentorship } from '../content/site';
 import { useContactIntent } from '../lib/contactIntent';
 import { Tx } from '../lib/text';
@@ -7,9 +9,17 @@ import { SectionHeading } from './SectionHeading';
 
 export function Mentorship() {
   const { setSubject } = useContactIntent();
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  // Painel escuro que se expande até as bordas da tela ao entrar (como o cartão da referência).
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 15%'] });
+  const inset = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [7, 0]);
+  const radius = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [28, 0]);
+  const clipPath = useTransform(() => `inset(0% ${inset.get()}% 0% ${inset.get()}% round ${radius.get()}px)`);
 
   return (
-    <section id="mentoria" className="section mentorship" aria-labelledby="mentoria-title">
+    <section id="mentoria" ref={ref} className="section mentorship" aria-labelledby="mentoria-title">
+      <motion.div className="mentorship__bg" style={{ clipPath }} aria-hidden="true" />
       <div className="container mentorship__grid">
         <div className="mentorship__intro">
           <SectionHeading

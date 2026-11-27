@@ -61,7 +61,7 @@ Regras para o conteúdo:
 
 ## Decisões de projeto
 
-**Stack.** O repositório não tinha nenhum código, apenas o README do perfil do GitHub, que foi mantido intacto. O site fica isolado na pasta `site/` e usa Vite, React 19, TypeScript, Motion for React (`motion/react`) e CSS puro com tokens.
+**Stack.** O repositório não tinha nenhum código, apenas o README do perfil do GitHub, que foi mantido intacto. O site fica isolado na pasta `site/` e usa Vite, React 19, TypeScript, Motion for React (`motion/react`), Lenis (rolagem suave) e CSS puro com tokens.
 
 **Direção de arte.** O estilo é editorial, quente e contido:
 - Cores: fundo marfim (`#f7f3ec`), areia, taupe, acento oliva dessaturado (`#5b6448` / `#454c36`) e texto em marrom profundo (`#2a2420`).
@@ -78,28 +78,31 @@ Regras para o conteúdo:
 - **Contato:** canais, o que acontece depois do envio, aviso de emergência (CVV 188 e SAMU 192; no exterior, o serviço local) e o formulário.
 - **Loja:** "Estante" com abas para livros autorais e recomendados, com selos distintos e capas provisórias identificadas como tais.
 
-**Movimento (`src/motion/tokens.ts`).** Um único vocabulário de movimento:
-- Curva desacelerada `[0.22, 1, 0.36, 1]`.
-- Durações de 0,2 s (feedback), 0,45 s (troca de estado) e 0,8 s (entrada).
-- Deslocamentos de 8 a 18 px e escalonamento de 70 ms entre itens.
+**Movimento.** A linguagem de movimento foi adaptada do site de referência forgeautomotive.co.uk. Analisei o código e capturas reais dele. A referência usa GSAP, ScrollTrigger, SplitText e Lenis. Aqui, os mesmos efeitos foram refeitos com Motion e Lenis, sem copiar visual, textos ou imagens. Tokens em `src/motion/tokens.ts`; peças em `src/motion/`; estilos em `src/styles/motion.css`.
 
-Onde o movimento é usado:
-- Revelação do título por máscara.
-- Abertura do retrato via `clip-path`.
-- Linhas desenhadas com `pathLength`.
-- Um único parallax leve no topo (`useScroll` + `useTransform`).
-- Revelações das seções, uma vez cada, com `whileInView`.
-- Indicador da navegação e pílula das abas com `layoutId`.
-- Troca de abas com `AnimatePresence mode="wait"`.
-- Elevação sutil das capas e entrada escalonada do menu móvel.
+| Efeito da referência | Onde está aqui | Como |
+|---|---|---|
+| Rolagem suave com inércia (Lenis, `lerp 0.09`) | Página toda | `SmoothScroll.tsx`. Só na roda do mouse e no trackpad (o toque continua nativo). Links internos rolam suavemente e levam o foco ao destino. |
+| Abertura: frase letra a letra saindo do desfoque, linha de progresso, cortina que sobe | Primeira visita | `Intro.tsx`. Cerca de 2,4 s no total, uma vez por sessão. Pode ser pulada com clique, tecla ou rolagem. |
+| Títulos palavra a palavra (máscara + desfoque) | Topo e títulos das seções | `SplitWords` em `SplitText.tsx`. A frase completa continua no DOM. |
+| Texto que "acende" com a rolagem (palavras de 18% para 100%) | Frase-síntese em Sobre mim | `ScrollFill` em `SplitText.tsx`. A frase também existe em texto oculto para leitores de tela. |
+| Linha de progresso no pé da tela | Página toda | `ScrollProgress.tsx` |
+| Sequência fixada com contador "01 / 03" e troca com desfoque | Projetos (desktop) | `ProjectsPinned` em `Projects.tsx`. No celular, a seção vira uma lista editorial. |
+| Cartão que se expande até as bordas | Fundo escuro da Mentoria | `clip-path` controlado pela rolagem |
+| Tipografia gigante que assenta com a rolagem | Novo bloco final "Quando fizer sentido, estou por aqui." | `Closing.tsx` |
+| Parallax e esmaecimento ao sair do topo | Topo | `useScroll` + `useTransform` (apenas transform e opacity) |
+| Botões com marcas no topo e na base | Todos os botões | CSS. O hover que estende as marcas é dedução minha: a referência só mostra as marcas paradas. |
 
-O que foi evitado: não há scroll-jacking, intro obrigatória, molas exageradas nem conteúdo que dependa de hover. `MotionConfig reducedMotion="user"` e `useReducedMotion` fazem com que, com movimento reduzido ativado, o conteúdo apareça já visível e sem transformações.
+O que foi adaptado em relação à referência:
+- A abertura dela é uma tela de consentimento de cookies obrigatória. Este site não usa cookies de análise, então a abertura daqui é curta, pode ser pulada e não bloqueia nada.
+- Com "reduzir movimento" ativado: não há abertura nem rolagem suave, os projetos aparecem em lista e todo o texto aparece já visível.
+- O hover só é aplicado em dispositivos com mouse, para que estados de hover não fiquem presos em telas de toque.
 
-> O site motion.dev não estava acessível no ambiente de desenvolvimento (DNS bloqueado). Por isso, as APIs usadas foram conferidas nas definições de tipos do pacote instalado (`motion@14`), e não na documentação online.
+> As APIs do Motion foram conferidas nas definições de tipos do pacote instalado (`motion@14`).
 
 ## Verificações realizadas
 
-Os testes foram automatizados com Playwright e Chromium sobre o build de produção (`vite preview`), totalizando 30 de 30 verificações aprovadas:
+Os testes foram automatizados com Playwright e Chromium sobre o build de produção (`vite preview`), totalizando 41 de 41 verificações aprovadas (versão com o movimento da referência):
 
 - **Navegação desktop:** cada link rola até a seção correta e atualiza o estado ativo (`aria-current`).
 - **Menu móvel:** abre e fecha, leva o foco para dentro, fecha com Esc e devolve o foco ao botão. Os links navegam e levam o foco para a seção.
@@ -112,8 +115,11 @@ Os testes foram automatizados com Playwright e Chromium sobre o build de produç
 - **CTA da mentoria:** pré-seleciona o assunto do formulário.
 - **axe-core 4** (WCAG 2.0/2.1/2.2 A e AA, mais boas práticas): **0 violações** na página principal e na política de privacidade.
 - **Responsividade:** nenhuma rolagem horizontal em 320, 390, 768, 1024 e 1440 px. As capturas em 390 e 1440 px foram revisadas visualmente.
-- **Movimento reduzido:** todo o conteúdo fica visível imediatamente (opacidade 1) sem rolar a página.
-- **Desempenho (medição local):** LCP de cerca de 0,12 s no desktop e de cerca de 0,68 s no mobile com CPU 4× mais lenta e rede limitada. CLS de 0,02 a 0,04. Transferência total de cerca de 300 KB: cerca de 132 KB de JS gzip (React e Motion), 7 KB de CSS e o restante, fontes.
+- **Movimento reduzido:** todo o conteúdo fica visível imediatamente (opacidade 1) sem rolar a página. Não há abertura, a fixação dos projetos é desligada e o Lenis fica inativo.
+- **Abertura:** aparece na primeira visita com o conteúdo já no DOM por baixo, um clique pula, não se repete na mesma sessão e termina sozinha em menos de 3 s.
+- **Projetos fixados:** a rolagem troca 01 → 02 → 03, e todos os projetos continuam no DOM.
+- **axe e a frase que "acende":** as palavras ainda apagadas (18%) foram excluídas da checagem de contraste do axe. Isso é intencional: o texto fica totalmente aceso antes de chegar ao meio da tela, e a frase completa existe em texto oculto para leitores de tela.
+- **Desempenho (medição local):** LCP de cerca de 0,13 s no desktop e de cerca de 0,74 s no mobile com CPU 4× mais lenta e rede limitada. CLS de 0,015 a 0,03. Durante o carregamento das fontes, o título do topo e o texto da abertura ficam ocultos, porque a troca de fonte quebrava as linhas de outro jeito e elevava o CLS para 0,12. Transferência total de cerca de 315 KB: cerca de 140 KB de JS gzip (React, Motion e Lenis), 8 KB de CSS e o restante, fontes.
 - **Erros de runtime no console:** nenhum.
 
 Contrastes calculados (WCAG): texto principal 13,8:1, texto secundário 7,5:1, acento 5,7:1, botão 8,1:1, textos da seção escura 7,6 a 13,2:1 e mensagens de erro 5,6:1.

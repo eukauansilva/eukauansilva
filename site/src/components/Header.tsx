@@ -3,31 +3,17 @@ import { useEffect, useRef, useState } from 'react';
 import { nav, profile } from '../content/site';
 import { Tx } from '../lib/text';
 import { useActiveSection } from '../lib/useActiveSection';
+import { scrollToTarget, useLenis } from '../motion/SmoothScroll';
 import { duration, ease, stagger, transition } from '../motion/tokens';
 
 const ids = nav.map((n) => n.id);
-
-/** Rola até a seção depois que o menu fecha (rolagem liberada) e leva o foco para ela. */
-function goTo(id: string) {
-  requestAnimationFrame(() => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.setAttribute('tabindex', '-1');
-    el.scrollIntoView({ block: 'start' });
-    el.focus({ preventScroll: true });
-    try {
-      history.replaceState(null, '', `#${id}`);
-    } catch {
-      /* ambientes isolados (iframe sandbox) podem bloquear o histórico */
-    }
-  });
-}
 
 export function Header() {
   const active = useActiveSection(ids);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
+  const lenis = useLenis();
   const { scrollY } = useScroll();
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 24));
 
@@ -38,6 +24,7 @@ export function Header() {
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = 'hidden';
+    lenis?.stop();
     const first = menuRef.current?.querySelector<HTMLElement>('a');
     first?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -60,9 +47,10 @@ export function Header() {
     document.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      lenis?.start();
       document.removeEventListener('keydown', onKey);
     };
-  }, [open]);
+  }, [open, lenis]);
 
   // Fecha o menu ao voltar para desktop.
   useEffect(() => {
@@ -162,7 +150,11 @@ export function Header() {
                       onClick={(e) => {
                         e.preventDefault();
                         setOpen(false);
-                        goTo(item.id);
+                        // espera o menu fechar (rolagem liberada) para rolar e mover o foco
+                        requestAnimationFrame(() => {
+                          const el = document.getElementById(item.id);
+                          if (el) scrollToTarget(lenis, el);
+                        });
                       }}
                     >
                       <span className="nav-mobile__index" aria-hidden="true">

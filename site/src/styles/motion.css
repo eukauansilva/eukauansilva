@@ -1,0 +1,331 @@
+/* ==========================================================================
+   MOVIMENTO — estilos das peças inspiradas na referência
+   ========================================================================== */
+
+/* ----- Abertura ----- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--ivory);
+  cursor: pointer;
+  padding-inline: max(5vw, 16px);
+}
+
+.intro__text {
+  max-width: 34rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+  font-size: var(--step-2);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.intro__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.intro__word span {
+  display: inline-block;
+}
+
+.intro__bar {
+  position: absolute;
+  left: 50%;
+  bottom: 12vh;
+  width: min(220px, 50vw);
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--line);
+  overflow: hidden;
+}
+
+.intro__bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left;
+}
+
+.intro__skip {
+  position: absolute;
+  bottom: calc(12vh - 2.2rem);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+/* ----- Títulos por palavras (máscara + desfoque) ----- */
+.fonts-loading .hero__title,
+.fonts-loading .intro__text {
+  visibility: hidden;
+}
+
+.split__mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* folga para o desfoque e para acentos/descendentes não serem cortados */
+  padding: 0.12em 0.08em 0.14em;
+  margin: -0.12em -0.08em -0.14em;
+}
+
+.split__word {
+  display: inline-block;
+  will-change: transform, filter;
+}
+
+/* ----- Frase que acende com a rolagem ----- */
+.statement {
+  padding-bottom: clamp(4rem, 3rem + 5vw, 8rem);
+}
+
+.statement__text {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+  font-size: clamp(2rem, 1.2rem + 3.6vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.statement__text--ph {
+  text-decoration: underline dashed var(--ph-line) 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* ----- Linha de progresso da página ----- */
+.scroll-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  z-index: 70;
+  background: var(--accent-strong);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ----- Projetos fixados ----- */
+.projects--pinned {
+  padding-bottom: 0;
+}
+
+.pin {
+  position: relative;
+}
+
+.pin__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.pin__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 1rem + 4vw, 6rem);
+  align-items: center;
+}
+
+.pin__visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.pin__art {
+  position: absolute;
+  inset: 0;
+}
+
+.pin__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pin__text {
+  position: relative;
+}
+
+.pin__counter {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  margin-bottom: 1.5rem;
+  color: var(--ink-2);
+}
+
+.pin__current {
+  display: inline-block;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.pin__current span {
+  display: inline-block;
+}
+
+.pin__stack {
+  list-style: none;
+  display: grid;
+}
+
+/* todos os projetos ocupam a mesma célula: um aparece por vez */
+.pin__item {
+  grid-area: 1 / 1;
+}
+
+.pin__item article {
+  display: grid;
+  gap: 1rem;
+  max-width: 30rem;
+}
+
+.pin__title {
+  font-size: var(--step-3);
+}
+
+.pin__desc {
+  color: var(--ink-2);
+}
+
+.pin__ticks {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+.pin__ticks span {
+  width: 28px;
+  height: 2px;
+  background: var(--line);
+  transition: background-color var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);
+}
+
+.pin__ticks span.is-active {
+  width: 48px;
+  background: var(--ink);
+}
+
+/* ----- Fechamento em tipografia grande ----- */
+.closing {
+  position: relative;
+  overflow: clip;
+  min-height: 115vh;
+  display: flex;
+  align-items: flex-end;
+  padding-block: 8rem clamp(5rem, 4rem + 4vw, 8rem);
+  border-top: 1px solid var(--line);
+}
+
+.closing__shape {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  width: min(70vw, 760px);
+  aspect-ratio: 3 / 4;
+  margin-left: calc(min(70vw, 760px) / -2);
+  border-radius: 999px 999px 24px 24px;
+  background: linear-gradient(180deg, var(--paper-deep), var(--sand));
+  opacity: 0.55;
+  z-index: 0;
+}
+
+.closing__inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+}
+
+.closing__title {
+  display: grid;
+  font-size: clamp(2.6rem, 1.2rem + 6.4vw, 7.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.closing__title span {
+  display: block;
+  transform-origin: 50% 100%;
+}
+
+.closing__title em {
+  color: var(--accent-strong);
+}
+
+/* ----- Botões: marcas no topo e na base, que se estendem no hover ----- */
+.button {
+  position: relative;
+}
+
+.button::before,
+.button::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+  transform: translateX(-50%);
+  opacity: 0.55;
+  transition:
+    width var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+  pointer-events: none;
+}
+
+.button::before {
+  top: -6px;
+}
+
+.button::after {
+  bottom: -6px;
+}
+
+.button--primary::before,
+.button--primary::after {
+  background: var(--accent-strong);
+}
+
+.button--light::before,
+.button--light::after {
+  background: var(--on-night);
+}
+
+@media (hover: hover) {
+  .button:hover::before,
+  .button:hover::after {
+    width: 60%;
+    opacity: 1;
+  }
+}
+
+.button:focus-visible::before,
+.button:focus-visible::after {
+  width: 60%;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split__word {
+    will-change: auto;
+  }
+}

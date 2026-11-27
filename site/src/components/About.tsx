@@ -1,5 +1,6 @@
 import { about } from '../content/site';
-import { Tx } from '../lib/text';
+import { Tx, hasPlaceholder, plain } from '../lib/text';
+import { ScrollFill } from '../motion/SplitText';
 import { Reveal, RevealItem } from '../motion/Reveal';
 import { ArrowUpRight, Globe } from './Icons';
 import { SectionHeading } from './SectionHeading';
@@ -7,16 +8,18 @@ import { SectionHeading } from './SectionHeading';
 export function About() {
   return (
     <section id="sobre" className="section about" aria-labelledby="sobre-title">
+      {/* Frase-síntese que "acende" palavra por palavra com a rolagem. */}
+      <div className="container statement">
+        <ScrollFill
+          as="blockquote"
+          text={plain(about.quote)}
+          className={`statement__text${hasPlaceholder(about.quote) ? ' statement__text--ph' : ''}`}
+        />
+      </div>
+
       <div className="container about__grid">
         <div className="about__aside">
           <SectionHeading index="01" eyebrow="Sobre mim" id="sobre-title" title="Trajetória, formação e forma de trabalhar" />
-          <Reveal>
-            <blockquote className="about__quote">
-              <p>
-                <Tx>{about.quote}</Tx>
-              </p>
-            </blockquote>
-          </Reveal>
         </div>
 
         <div className="about__body">

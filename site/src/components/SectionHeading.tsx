@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Reveal } from '../motion/Reveal';
+import { SplitWords } from '../motion/SplitText';
 
 type Props = {
   index: string;
@@ -22,7 +23,7 @@ export function SectionHeading({ index, eyebrow, title, id, lead, className = ''
         {eyebrow}
       </p>
       <h2 id={id} className="section-heading__title">
-        {title}
+        {typeof title === 'string' ? <SplitWords text={title} /> : title}
       </h2>
       {lead && <p className="section-heading__lead">{lead}</p>}
     </Reveal>

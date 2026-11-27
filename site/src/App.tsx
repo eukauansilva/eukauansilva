@@ -1,5 +1,6 @@
 import { MotionConfig } from 'motion/react';
 import { About } from './components/About';
+import { Closing } from './components/Closing';
 import { Contact } from './components/Contact';
 import { ContentNotice } from './components/ContentNotice';
 import { Footer } from './components/Footer';
@@ -8,12 +9,18 @@ import { Hero } from './components/Hero';
 import { Mentorship } from './components/Mentorship';
 import { Projects } from './components/Projects';
 import { Shop } from './components/Shop';
+import { hero } from './content/site';
 import { ContactIntentProvider } from './lib/contactIntent';
+import { Intro } from './motion/Intro';
+import { ScrollProgress } from './motion/ScrollProgress';
+import { SmoothScroll } from './motion/SmoothScroll';
 
 export function App() {
   return (
     // reducedMotion="user": respeita a preferência do sistema operacional.
     <MotionConfig reducedMotion="user">
+      <SmoothScroll>
+      <Intro text={hero.headline.join(' ')}>
       <ContactIntentProvider>
         <a className="skip-link" href="#conteudo">
           Pular para o conteúdo
@@ -27,9 +34,13 @@ export function App() {
           <Mentorship />
           <Contact />
           <Shop />
+          <Closing />
         </main>
         <Footer home="" />
+        <ScrollProgress />
       </ContactIntentProvider>
+      </Intro>
+      </SmoothScroll>
     </MotionConfig>
   );
 }

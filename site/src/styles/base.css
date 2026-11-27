@@ -89,6 +89,11 @@ html {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  /* o indicador de envio fica parado (um arco), sem girar nem piscar */
+  .spinner {
+    animation: none !important;
   }
 }
 
@@ -151,8 +156,10 @@ a {
   text-underline-offset: 0.2em;
 }
 
-a:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  a:hover {
+    color: var(--accent);
+  }
 }
 
 :focus-visible {
@@ -295,8 +302,10 @@ mark.ph {
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-.button:hover .icon--arrow {
-  transform: translateX(4px);
+@media (hover: hover) {
+  .button:hover .icon--arrow {
+    transform: translateX(4px);
+  }
 }
 
 .button--primary {
@@ -305,15 +314,19 @@ mark.ph {
   --btn-border: var(--accent-strong);
 }
 
-.button--primary:hover {
-  --btn-bg: var(--ink);
-  --btn-border: var(--ink);
-  color: var(--ivory);
+@media (hover: hover) {
+  .button--primary:hover {
+    --btn-bg: var(--ink);
+    --btn-border: var(--ink);
+    color: var(--ivory);
+  }
 }
 
-.button--ghost:hover {
-  --btn-bg: var(--ink);
-  color: var(--ivory);
+@media (hover: hover) {
+  .button--ghost:hover {
+    --btn-bg: var(--ink);
+    color: var(--ivory);
+  }
 }
 
 .button--light {
@@ -322,10 +335,12 @@ mark.ph {
   --btn-border: var(--on-night);
 }
 
-.button--light:hover {
-  --btn-bg: var(--accent-on-night);
-  --btn-border: var(--accent-on-night);
-  color: var(--night);
+@media (hover: hover) {
+  .button--light:hover {
+    --btn-bg: var(--accent-on-night);
+    --btn-border: var(--accent-on-night);
+    color: var(--night);
+  }
 }
 
 .button--light:focus-visible {
@@ -338,9 +353,11 @@ mark.ph {
   font-size: var(--step--1);
 }
 
-.button--small:hover {
-  --btn-bg: var(--ink);
-  color: var(--ivory);
+@media (hover: hover) {
+  .button--small:hover {
+    --btn-bg: var(--ink);
+    color: var(--ivory);
+  }
 }
 
 .button[disabled] {
@@ -362,8 +379,10 @@ mark.ph {
   cursor: pointer;
 }
 
-.text-link:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 .inline-links {

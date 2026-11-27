@@ -184,7 +184,17 @@ export function ContactForm() {
             <ul>
               {errorList.map(([k, msg]) => (
                 <li key={k}>
-                  <a href={`#${fid(k)}`}>{msg}</a>
+                  <a
+                    href={`#${fid(k)}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      const el = document.getElementById(fid(k));
+                      el?.scrollIntoView({ block: 'center' });
+                      el?.focus({ preventScroll: true });
+                    }}
+                  >
+                    {msg}
+                  </a>
                 </li>
               ))}
             </ul>
