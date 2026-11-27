@@ -1,0 +1,410 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Paleta neutra e quente: marfim, areia, taupe, oliva dessaturado e marrom profundo.
+   Contrastes de texto verificados para WCAG 2.2 AA (ver README).
+   ========================================================================== */
+:root {
+  /* Superfícies */
+  --ivory: #f7f3ec;
+  --paper: #f0e9de;
+  --paper-deep: #e7ddcd;
+  --sand: #dccbb2;
+  --line: #d6cab8;
+
+  /* Texto */
+  --ink: #2a2420;
+  --ink-2: #574c43;
+  --taupe: #8c7b69; /* decorativo / textos grandes */
+
+  /* Acento */
+  --accent: #5b6448;
+  --accent-strong: #454c36;
+  --accent-soft: #c9cdb4;
+
+  /* Seção escura (Mentoria) */
+  --night: #24201c;
+  --night-2: #2f2a25;
+  --night-line: #4a423a;
+  --on-night: #efe7da;
+  --on-night-2: #bdb09f;
+  --accent-on-night: #b9c19c;
+
+  /* Estados */
+  --error: #9b3b2a;
+  --error-bg: #f6e4dd;
+  --success: #3f5a3a;
+  --success-bg: #e4ead9;
+  --ph-bg: rgba(193, 133, 58, 0.16);
+  --ph-line: #a7672a;
+
+  /* Tipografia */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step--1: clamp(0.84rem, 0.81rem + 0.12vw, 0.9rem);
+  --step-0: clamp(1rem, 0.97rem + 0.18vw, 1.11rem);
+  --step-1: clamp(1.18rem, 1.1rem + 0.4vw, 1.42rem);
+  --step-2: clamp(1.42rem, 1.24rem + 0.85vw, 1.95rem);
+  --step-3: clamp(1.85rem, 1.45rem + 1.8vw, 2.95rem);
+  --step-4: clamp(2.35rem, 1.6rem + 3.4vw, 4.5rem);
+
+  /* Espaçamento */
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+  --space-section: clamp(5rem, 3.4rem + 6vw, 9rem);
+  --radius: 4px;
+  --radius-lg: 14px;
+  --container: 1240px;
+  --header-h: 72px;
+
+  /* Movimento (espelha src/motion/tokens.ts para transições em CSS) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 450ms;
+
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   RESET E BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 8px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Textura de papel muito sutil (SVG inline, sem requisições externas) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-variation-settings: 'SOFT' 100;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   UTILITÁRIOS
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--ivory);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: var(--ivory);
+}
+
+.small {
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.meta {
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.eyebrow__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Marcador de conteúdo provisório */
+mark.ph {
+  background: var(--ph-bg);
+  color: inherit;
+  border-bottom: 1px dashed var(--ph-line);
+  padding: 0 0.15em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ==========================================================================
+   BOTÕES E LINKS
+   ========================================================================== */
+.button {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  --btn-border: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 500;
+  font-size: var(--step-0);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.button .icon--arrow {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.button:hover .icon--arrow {
+  transform: translateX(4px);
+}
+
+.button--primary {
+  --btn-bg: var(--accent-strong);
+  --btn-fg: var(--ivory);
+  --btn-border: var(--accent-strong);
+}
+
+.button--primary:hover {
+  --btn-bg: var(--ink);
+  --btn-border: var(--ink);
+  color: var(--ivory);
+}
+
+.button--ghost:hover {
+  --btn-bg: var(--ink);
+  color: var(--ivory);
+}
+
+.button--light {
+  --btn-bg: var(--on-night);
+  --btn-fg: var(--night);
+  --btn-border: var(--on-night);
+}
+
+.button--light:hover {
+  --btn-bg: var(--accent-on-night);
+  --btn-border: var(--accent-on-night);
+  color: var(--night);
+}
+
+.button--light:focus-visible {
+  outline-color: var(--on-night);
+}
+
+.button--small {
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  font-size: var(--step--1);
+}
+
+.button--small:hover {
+  --btn-bg: var(--ink);
+  color: var(--ivory);
+}
+
+.button[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-soft);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+}
+
+.inline-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.tags li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  font-size: var(--step--1);
+  background: var(--ivory);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
