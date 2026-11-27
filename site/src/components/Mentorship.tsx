@@ -5,6 +5,7 @@ import { useContactIntent } from '../lib/contactIntent';
 import { Tx } from '../lib/text';
 import { Reveal, RevealItem } from '../motion/Reveal';
 import { ArrowRight } from './Icons';
+import { SteppingPath } from './Illustrations';
 import { SectionHeading } from './SectionHeading';
 
 export function Mentorship() {
@@ -37,6 +38,9 @@ export function Mentorship() {
               Solicitar informações
               <ArrowRight />
             </a>
+            <div className="mentorship__art">
+              <SteppingPath />
+            </div>
           </Reveal>
         </div>
 

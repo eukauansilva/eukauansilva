@@ -38,6 +38,7 @@ O formulário envia uma requisição `POST` com JSON para o endereço definido e
 | `src/privacy/PrivacyPage.tsx` | Modelo de Política de Privacidade, que precisa de revisão jurídica |
 | `index.html` / `politica-de-privacidade.html` | `<title>` e meta descrição (trocar "Nome Sobrenome") |
 | `public/` | Retrato (`profile.portrait`) e capas oficiais (`cover.src`) |
+| `src/components/Illustrations.tsx` | Ilustrações provisórias em SVG (topo, projetos, mentoria, fechamento), sem pessoas. Substitua pelo retrato e por fotos reais dos projetos. |
 
 Regras para o conteúdo:
 

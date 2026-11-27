@@ -6,6 +6,7 @@ import { useIntroDone } from '../motion/Intro';
 import { SplitWords } from '../motion/SplitText';
 import { duration, ease, stagger } from '../motion/tokens';
 import { ArrowRight } from './Icons';
+import { ListeningRoom } from './Illustrations';
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -99,9 +100,9 @@ export function Hero() {
               />
             ) : (
               <>
-                <ArchArt reduce={!!reduce} ready={ready} />
+                <ListeningRoom />
                 <figcaption className="arch__caption">
-                  <mark className="ph">Espaço reservado para o retrato profissional</mark>
+                  <mark className="ph">Ilustração provisória — substituir pelo retrato profissional</mark>
                 </figcaption>
               </>
             )}
@@ -112,47 +113,5 @@ export function Hero() {
         </motion.div>
       </div>
     </section>
-  );
-}
-
-/** Composição abstrata provisória: linhas orgânicas e formas suaves, sem simbolismo clínico. */
-function ArchArt({ reduce, ready }: { reduce: boolean; ready: boolean }) {
-  const draw = (i: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { pathLength: 0, opacity: 0 },
-          animate: ready ? { pathLength: 1, opacity: 1 } : undefined,
-          transition: { duration: 2.2, ease: ease.out, delay: 0.6 + i * 0.25 },
-        };
-  return (
-    <svg className="arch__art" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <circle cx="250" cy="150" r="70" fill="var(--sand)" />
-      <ellipse cx="120" cy="380" rx="150" ry="90" fill="var(--paper-deep)" />
-      <motion.path
-        d="M-10 330 C 60 250, 140 300, 190 240 S 300 170, 380 210"
-        fill="none"
-        stroke="var(--ink)"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        {...draw(0)}
-      />
-      <motion.path
-        d="M-10 370 C 80 300, 150 350, 210 290 S 310 240, 380 270"
-        fill="none"
-        stroke="var(--accent)"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        {...draw(1)}
-      />
-      <motion.path
-        d="M-10 410 C 90 350, 170 400, 230 340 S 320 310, 380 330"
-        fill="none"
-        stroke="var(--taupe)"
-        strokeWidth="1"
-        strokeLinecap="round"
-        {...draw(2)}
-      />
-    </svg>
   );
 }

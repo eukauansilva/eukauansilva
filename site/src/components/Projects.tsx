@@ -7,6 +7,7 @@ import { Tx, plain } from '../lib/text';
 import { Reveal, RevealItem } from '../motion/Reveal';
 import { ease } from '../motion/tokens';
 import { ArrowUpRight } from './Icons';
+import { CircleOfChairs, PaperStack, StudyTable } from './Illustrations';
 import { SectionHeading } from './SectionHeading';
 
 /**
@@ -206,24 +207,10 @@ function ProjectLink({ href, title, compact }: { href: string; title: string; co
   );
 }
 
-/** Composição abstrata provisória (substituir por imagens reais dos projetos). Varia por índice. */
-const palettes = [
-  ['var(--paper-deep)', 'var(--sand)', 'var(--accent-soft)'],
-  ['var(--accent-soft)', 'var(--paper)', 'var(--sand)'],
-  ['var(--sand)', 'var(--paper-deep)', 'var(--accent-soft)'],
-];
+/** Ilustração provisória por projeto (substituir por imagens reais dos projetos). */
+const projectArt = [CircleOfChairs, StudyTable, PaperStack];
 
 function ProjectArt({ i }: { i: number }) {
-  const [bg, a, b] = palettes[i % palettes.length];
-  const flip = i % 2 === 1;
-  return (
-    <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice">
-      <rect width="480" height="360" fill={bg} />
-      <circle cx={flip ? 150 : 330} cy={140 + i * 12} r={96 - i * 8} fill={a} />
-      <rect x={flip ? 260 : 70} y="190" width="170" height="120" rx="85" fill={b} />
-      <path d="M40 120 H 260" stroke="var(--ink)" strokeWidth="1" transform={flip ? 'translate(180 0)' : undefined} />
-      <path d="M40 140 H 200" stroke="var(--ink)" strokeWidth="1" opacity=".5" transform={flip ? 'translate(240 0)' : undefined} />
-      <path d="M300 300 C 340 260, 380 280, 440 240" fill="none" stroke="var(--accent)" strokeWidth="1.2" transform={flip ? 'translate(-260 0)' : undefined} />
-    </svg>
-  );
+  const Art = projectArt[i % projectArt.length];
+  return <Art />;
 }
