@@ -15,7 +15,11 @@ function goTo(id: string) {
     el.setAttribute('tabindex', '-1');
     el.scrollIntoView({ block: 'start' });
     el.focus({ preventScroll: true });
-    history.replaceState(null, '', `#${id}`);
+    try {
+      history.replaceState(null, '', `#${id}`);
+    } catch {
+      /* ambientes isolados (iframe sandbox) podem bloquear o histórico */
+    }
   });
 }
 
