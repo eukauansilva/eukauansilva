@@ -135,15 +135,18 @@
 
 .pin__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(2rem, 1rem + 4vw, 6rem);
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
   align-items: center;
+  max-width: none;
+  padding-left: 0;
 }
 
+/* foto grande, encostada na borda esquerda, quase da altura da tela */
 .pin__visual {
   position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-lg);
+  height: min(78vh, 760px);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
   overflow: hidden;
 }
 
@@ -166,9 +169,18 @@
   display: flex;
   align-items: baseline;
   font-family: var(--font-display);
-  font-size: var(--step-1);
-  margin-bottom: 1.5rem;
+  font-variation-settings: 'SOFT' 100;
+  font-size: clamp(4rem, 2rem + 5vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-bottom: 2rem;
   color: var(--ink-2);
+}
+
+.pin__total {
+  font-size: 0.3em;
+  letter-spacing: 0;
+  margin-left: 0.4rem;
 }
 
 .pin__current {
@@ -223,51 +235,37 @@
   background: var(--ink);
 }
 
-/* ----- Fechamento em tipografia grande ----- */
+/* ----- Fechamento: foto de ponta a ponta ----- */
 .closing {
   position: relative;
   overflow: clip;
-  min-height: 115vh;
+  min-height: 100svh;
   display: flex;
-  align-items: flex-end;
-  padding-block: 8rem clamp(5rem, 4rem + 4vw, 8rem);
-  border-top: 1px solid var(--line);
+  align-items: flex-start;
+  padding-block: clamp(6rem, 4rem + 6vw, 10rem) 4rem;
+  isolation: isolate;
 }
 
-.closing__shape {
+.closing__photo {
   position: absolute;
-  left: 50%;
-  top: 18%;
-  width: min(70vw, 760px);
-  aspect-ratio: 3 / 4;
-  margin-left: calc(min(70vw, 760px) / -2);
-  border-radius: 999px 999px 24px 24px;
-  overflow: hidden;
-  opacity: 0.6;
-  z-index: 0;
-}
-
-.closing__shape img {
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 70%;
+  z-index: -2;
 }
 
-.project-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.project-art--empty {
-  width: 100%;
-  height: 100%;
-  background: var(--paper-deep);
+/* véu marfim no topo: garante contraste do título sobre a luz da janela */
+.closing__veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, var(--ivory) 0%, color-mix(in srgb, var(--ivory) 78%, transparent) 38%, transparent 70%);
 }
 
 .closing__inner {
   position: relative;
-  z-index: 1;
   text-align: center;
   display: grid;
   justify-items: center;
@@ -276,9 +274,9 @@
 
 .closing__title {
   display: grid;
-  font-size: clamp(2.6rem, 1.2rem + 6.4vw, 7.5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.6rem, 1rem + 6.4vw, 8rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
 
 .closing__title span {
@@ -329,7 +327,7 @@
   background: var(--on-night);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .button:hover::before,
   .button:hover::after {
     width: 60%;
@@ -350,6 +348,12 @@
 }
 
 /* ----- Ilustração da Mentoria ----- */
+.apresentacao .mentorship mark.ph {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
 .mentorship__art {
   display: none;
   margin-top: 3rem;
@@ -357,7 +361,13 @@
 }
 
 @media (min-width: 960px) {
-  .mentorship__art {
+  .apresentacao .mentorship mark.ph {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.mentorship__art {
     display: block;
   }
 }

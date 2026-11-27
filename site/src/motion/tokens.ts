@@ -6,15 +6,16 @@ import type { Transition, Variants } from 'motion/react';
  * durações curtas para feedback e um pouco mais longas apenas para entradas.
  */
 export const ease = {
-  /** Desaceleração longa: entradas e revelações. */
-  out: [0.22, 1, 0.36, 1] as const,
-  /** Simétrica: trocas de estado. */
-  inOut: [0.65, 0, 0.35, 1] as const,
+  /** ease-out forte: entradas, feedback e interface (resposta imediata). */
+  out: [0.23, 1, 0.32, 1] as const,
+  /** ease-in-out forte: movimento de algo que já está na tela (troca de cena, cortina). */
+  inOut: [0.77, 0, 0.175, 1] as const,
 };
 
 export const duration = {
-  fast: 0.2, // feedback de interação
-  base: 0.45, // trocas de estado
+  fast: 0.16, // clique / hover
+  ui: 0.22, // indicadores, abas, menus — interface fica abaixo de 300 ms
+  base: 0.45, // trocas de cena
   slow: 0.8, // entradas de seção
   slower: 1.2, // revelação de imagem / desenho de linha
 };
@@ -26,6 +27,7 @@ export const stagger = 0.07;
 export const transition = {
   enter: { duration: duration.slow, ease: ease.out } satisfies Transition,
   state: { duration: duration.base, ease: ease.inOut } satisfies Transition,
+  ui: { duration: duration.ui, ease: ease.out } satisfies Transition,
   feedback: { duration: duration.fast, ease: ease.out } satisfies Transition,
 };
 

@@ -100,6 +100,15 @@ O que foi adaptado em relação à referência:
 - Com "reduzir movimento" ativado: não há abertura nem rolagem suave, os projetos aparecem em lista e todo o texto aparece já visível.
 - O hover só é aplicado em dispositivos com mouse, para que estados de hover não fiquem presos em telas de toque.
 
+**Direção de arte "revista de papel"** (refino com base na skill `emil-design-eng`):
+- **Topo de capa:** título gigante em 4 linhas, com recuos editoriais. No desktop é uma cena fixada: a foto começa como coluna em arco e se expande até a tela inteira (momento de assinatura nº 1). Usa só `transform` e `clip-path`.
+- **Projetos:** foto encostada na borda, com quase a altura da tela, e contador grande (momento de assinatura nº 2).
+- **Capítulos de cor:** marfim, papel (Sobre), escuro (Mentoria), sálvia (Contato), marfim (Estante) e a foto de ponta a ponta no fechamento.
+- **Cabeçalhos:** rubrica discreta (sem "0X ——"), duas escalas de título, e revelação palavra a palavra só nos títulos-chave.
+- **Movimento com hierarquia:** uma entrada por bloco, e o texto corrido não anima. A interface fica abaixo de 300 ms (indicador da navegação e abas em 220 ms; troca de abas é um crossfade de 150 ms, porque também é acionada pelo teclado). Duas curvas: `cubic-bezier(0.23,1,0.32,1)` para interface e `cubic-bezier(0.77,0,0.175,1)` para movimento em tela.
+- **Acabamento:** tudo que é pressionável afunda (`scale(0.97)`, 160 ms). O hover só vale para mouse ou trackpad (`(hover: hover) and (pointer: fine)`). As capas da Estante se inclinam com mola seguindo o ponteiro. O formulário usa campos de linha, sem caixa.
+- **Modo de apresentação:** o botão "Ver sem destaques" no aviso de desenvolvimento (ou `?apresentacao` na URL) mostra os marcadores provisórios como texto comum, só para avaliar o design. O padrão continua destacado.
+
 > As APIs do Motion foram conferidas nas definições de tipos do pacote instalado (`motion@14`).
 
 ## Verificações realizadas
@@ -121,7 +130,7 @@ Os testes foram automatizados com Playwright e Chromium sobre o build de produç
 - **Abertura:** aparece na primeira visita com o conteúdo já no DOM por baixo, um clique pula, não se repete na mesma sessão e termina sozinha em menos de 3 s.
 - **Projetos fixados:** a rolagem troca 01 → 02 → 03, e todos os projetos continuam no DOM.
 - **axe e a frase que "acende":** as palavras ainda apagadas (18%) foram excluídas da checagem de contraste do axe. Isso é intencional: o texto fica totalmente aceso antes de chegar ao meio da tela, e a frase completa existe em texto oculto para leitores de tela.
-- **Desempenho (medição local):** LCP de cerca de 0,13 s no desktop e de cerca de 0,74 s no mobile com CPU 4× mais lenta e rede limitada. CLS de 0,015 a 0,03. Durante o carregamento das fontes, o título do topo e o texto da abertura ficam ocultos, porque a troca de fonte quebrava as linhas de outro jeito e elevava o CLS para 0,12. Transferência total de cerca de 315 KB: cerca de 140 KB de JS gzip (React, Motion e Lenis), 8 KB de CSS e o restante, fontes.
+- **Desempenho (medição local, após o refino visual):** LCP de cerca de 0,18 s no desktop (foto do topo) e de cerca de 0,7 s no mobile lento; CLS 0. Antes: LCP de cerca de 0,13 s no desktop e de cerca de 0,74 s no mobile com CPU 4× mais lenta e rede limitada. CLS de 0,015 a 0,03. Durante o carregamento das fontes, o título do topo e o texto da abertura ficam ocultos, porque a troca de fonte quebrava as linhas de outro jeito e elevava o CLS para 0,12. Transferência total de cerca de 315 KB: cerca de 140 KB de JS gzip (React, Motion e Lenis), 8 KB de CSS e o restante, fontes.
 - **Erros de runtime no console:** nenhum.
 
 Contrastes calculados (WCAG): texto principal 13,8:1, texto secundário 7,5:1, acento 5,7:1, botão 8,1:1, textos da seção escura 7,6 a 13,2:1 e mensagens de erro 5,6:1.

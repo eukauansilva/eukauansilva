@@ -32,7 +32,7 @@ export const photos = {
 
 export const hero = {
   /** Texto provisório (sem afirmações factuais). Reescrever a partir do posicionamento real. */
-  headline: ['Um espaço de escuta', 'para pensar, com calma,', 'o que importa.'],
+  headline: ['Um espaço', 'de escuta para', 'pensar, com calma,', 'o que importa.'],
   intro:
     'Aqui você conhece minha trajetória, os projetos e a mentoria que conduzo, os livros que escrevi e as leituras que recomendo — e encontra o caminho para entrar em contato, esteja no Brasil ou no exterior.',
   facts: [

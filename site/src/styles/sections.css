@@ -1,29 +1,56 @@
 /* ==========================================================================
-   INÍCIO (HERO)
+   INÍCIO (HERO) — capa de revista
    ========================================================================== */
 .hero {
-  padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem);
-  padding-bottom: var(--space-section);
-  overflow: clip;
+  position: relative;
 }
 
-.hero__grid {
+.hero__stage {
+  position: relative;
   display: grid;
-  gap: 3.5rem;
-  align-items: center;
+  padding-inline: var(--gutter);
+  padding-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+  padding-bottom: 2.5rem;
+  gap: 2.5rem;
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+
+.hero__kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  font-weight: 500;
 }
 
 .hero__title {
-  font-size: var(--step-4);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
+  /* a linha mais longa cabe em ~55% da largura: o título nunca invade a foto */
+  font-size: clamp(1.9rem, 1rem + 5.4vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
 }
 
 .hero__line {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
+  white-space: nowrap;
+}
+
+/* recuos editoriais: as linhas não começam todas na mesma margem */
+.hero__line--1 {
+  padding-left: 0.9em;
+}
+
+.hero__line--3 {
+  padding-left: 0.45em;
 }
 
 .hero__title em {
@@ -31,98 +58,146 @@
   color: var(--accent-strong);
 }
 
+.hero__bottom {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+  max-width: 30rem;
+}
+
 .hero__intro {
-  margin-top: 1.75rem;
   font-size: var(--step-1);
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--ink-2);
-  max-width: 34rem;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 2.25rem;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.hero__more {
+  min-height: 44px;
 }
 
 .hero__facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem 2.5rem;
-  margin: 3rem 0 0;
-  padding-top: 1.5rem;
+  gap: 0.75rem 2rem;
+  margin: 0;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--line);
 }
 
 .hero__facts dt {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
 
 .hero__facts dd {
-  margin: 0.2rem 0 0;
+  margin: 0.15rem 0 0;
   font-family: var(--font-display);
   font-variation-settings: 'SOFT' 100;
-  font-size: var(--step-1);
+  font-size: var(--step-0);
 }
 
-.hero__visual {
-  position: relative;
-  width: min(100%, 380px);
-  justify-self: center;
-}
-
-.arch {
-  position: relative;
-  margin: 0;
-  aspect-ratio: 3 / 4;
-  border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+/* Foto estática (celular / movimento reduzido): sangra até as bordas, topo em arco */
+.hero__photo--static {
+  margin: 0 calc(-1 * var(--gutter));
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--paper);
-  border: 1px solid var(--line);
+  border-radius: 48vw 48vw 0 0;
 }
 
-.arch img,
-.arch__art {
+.hero__photo--static img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 62% 50%;
+  display: block;
 }
 
-.arch__caption {
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 1rem;
-  font-size: 0.75rem;
-  text-align: center;
+.hero__photo--static {
+  order: 2;
 }
 
-.hero__orbit {
-  position: absolute;
-  width: 46%;
-  right: -14%;
-  top: -6%;
-  color: var(--taupe);
-  pointer-events: none;
+.hero__caption {
+  position: relative;
+  z-index: 2;
+  font-size: 0.72rem;
+  color: var(--ink-2);
 }
 
 @media (min-width: 900px) {
-  .hero {
-    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+  .hero__stage {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: stretch;
+    min-height: calc(100svh - var(--header-h));
   }
-  .hero__grid {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-    gap: clamp(3rem, 2rem + 4vw, 7rem);
+  .hero__photo--static {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 calc(-1 * var(--gutter)) 0 0;
+    aspect-ratio: auto;
+    border-radius: 999px 999px 0 0;
   }
-  .hero__visual {
-    width: 100%;
-    max-width: 420px;
-    justify-self: end;
+  .hero__caption {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 1rem;
   }
+}
+
+/* Cena fixada (desktop com movimento): a foto cobre a tela e é recortada por clip-path */
+.hero--scene {
+  height: 175vh;
+}
+
+.hero--scene .hero__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+  padding-top: calc(var(--header-h) + clamp(1.5rem, 1rem + 2vw, 3rem));
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.hero--scene .hero__copy {
+  max-width: 57vw;
+}
+
+.hero__photo--scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.hero__photo--scene img {
+  position: absolute;
+  max-width: none;
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  background: var(--night);
+  pointer-events: none;
+}
+
+/* o cabeçalho fica por cima da cena; a cena começa sob ele */
+.hero--scene {
+  margin-top: calc(-1 * var(--header-h));
 }
 
 /* ==========================================================================
@@ -367,13 +442,13 @@
   pointer-events: none;
 }
 
-.mentorship .section-heading__eyebrow,
+.mentorship .section-heading__rubric,
 .mentorship .section-heading__lead {
   color: var(--on-night-2);
 }
 
-.mentorship .section-heading__index {
-  color: var(--accent-on-night);
+.mentorship .section-heading__rubric::before {
+  background: var(--accent-on-night);
 }
 
 .mentorship mark.ph {
@@ -458,9 +533,7 @@
 /* ==========================================================================
    CONTATO
    ========================================================================== */
-.contact {
-  background: var(--paper);
-}
+
 
 .contact__grid {
   display: grid;
@@ -531,10 +604,6 @@
 }
 
 .contact__form-wrap {
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: clamp(1.25rem, 0.8rem + 2.4vw, 2.75rem);
   align-self: start;
 }
 
@@ -567,9 +636,8 @@
   gap: 0.6rem;
   align-items: flex-start;
   font-size: var(--step--1);
-  padding: 0.9rem 1rem;
-  border-radius: var(--radius);
-  background: var(--paper);
+  padding: 0.9rem 0 0.9rem 1rem;
+  border-left: 2px solid var(--accent);
   color: var(--ink-2);
 }
 
@@ -600,13 +668,14 @@
 .field select {
   width: 100%;
   min-height: 48px;
-  padding: 0.75rem 0.9rem;
+  padding: 0.7rem 0.1rem;
   font: inherit;
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: var(--ink);
-  background: #fffdf9;
-  border: 1px solid #a89a89;
-  border-radius: var(--radius);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #8f8273;
+  border-radius: 0;
   transition:
     border-color var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out);
@@ -622,7 +691,22 @@
 .field select:focus-visible {
   outline: none;
   border-color: var(--accent-strong);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  box-shadow: inset 0 -2px 0 var(--accent-strong);
+}
+
+.field textarea {
+  border: 1px solid #8f8273;
+  padding: 0.8rem 0.9rem;
+  background: color-mix(in srgb, var(--ivory) 55%, transparent);
+}
+
+/* rótulos dos campos (não as opções nem o consentimento) */
+.field > label:not(.check),
+.field > legend {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
 }
 
 .select {
@@ -665,7 +749,7 @@
 .has-error textarea,
 .has-error select {
   border-color: var(--error);
-  border-width: 1.5px;
+  box-shadow: inset 0 -1px 0 var(--error);
 }
 
 .choices {
@@ -692,9 +776,9 @@
   align-items: center;
   min-height: 44px;
   padding: 0.55rem 1.1rem;
-  border: 1px solid #a89a89;
+  border: 1px solid #8f8273;
   border-radius: 999px;
-  background: #fffdf9;
+  background: transparent;
   font-weight: 400;
   transition:
     background-color var(--dur-fast) var(--ease-out),
@@ -919,8 +1003,9 @@
 }
 
 .shelf--authored .book {
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 2rem;
 }
 
 @media (max-width: 559px) {
@@ -932,8 +1017,14 @@
   }
 }
 
+.book__stage {
+  perspective: 900px;
+}
+
 .book__cover-wrap {
   position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
   /* sombra de "prateleira" */
   filter: drop-shadow(0 18px 18px rgba(42, 36, 32, 0.14));
 }

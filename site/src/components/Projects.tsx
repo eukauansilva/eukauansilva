@@ -25,6 +25,7 @@ const heading = (
     eyebrow="Projetos"
     id="projetos-title"
     title="Iniciativas, publicações e trabalhos em andamento"
+    size="xl"
     className="section-heading--wide"
   />
 );

@@ -10,6 +10,7 @@
   --paper-deep: #e7ddcd;
   --sand: #dccbb2;
   --line: #d6cab8;
+  --sage-paper: #e6e7da;
 
   /* Texto */
   --ink: #2a2420;
@@ -57,7 +58,9 @@
   --header-h: 72px;
 
   /* Movimento (espelha src/motion/tokens.ts para transições em CSS) */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 160ms;
   --dur-fast: 200ms;
   --dur-base: 450ms;
 
@@ -156,7 +159,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   a:hover {
     color: var(--accent);
   }
@@ -302,7 +305,7 @@ mark.ph {
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .button:hover .icon--arrow {
     transform: translateX(4px);
   }
@@ -314,7 +317,7 @@ mark.ph {
   --btn-border: var(--accent-strong);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .button--primary:hover {
     --btn-bg: var(--ink);
     --btn-border: var(--ink);
@@ -322,7 +325,7 @@ mark.ph {
   }
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .button--ghost:hover {
     --btn-bg: var(--ink);
     color: var(--ivory);
@@ -335,7 +338,7 @@ mark.ph {
   --btn-border: var(--on-night);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .button--light:hover {
     --btn-bg: var(--accent-on-night);
     --btn-border: var(--accent-on-night);
@@ -353,7 +356,7 @@ mark.ph {
   font-size: var(--step--1);
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .button--small:hover {
     --btn-bg: var(--ink);
     color: var(--ivory);
@@ -379,7 +382,7 @@ mark.ph {
   cursor: pointer;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .text-link:hover {
     text-decoration-color: currentColor;
   }
@@ -426,4 +429,39 @@ mark.ph {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* ==========================================================================
+   RESPOSTA AO CLIQUE — tudo que é pressionável afunda levemente
+   ========================================================================== */
+.button,
+.tabs__tab,
+.choice span,
+.menu-button,
+.content-notice button {
+  transition-property: background-color, color, border-color, transform;
+  transition-duration: var(--dur-fast), var(--dur-fast), var(--dur-fast), var(--dur-press);
+  transition-timing-function: var(--ease-out);
+}
+
+.button:active,
+.tabs__tab:active,
+.choice:active span,
+.menu-button:active,
+.content-notice button:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   MODO DE APRESENTAÇÃO — marcadores provisórios como texto comum
+   ========================================================================== */
+.apresentacao mark.ph {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.apresentacao .statement__text--ph {
+  text-decoration: none;
 }

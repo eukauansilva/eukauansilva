@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { mentorship } from '../content/site';
 import { useContactIntent } from '../lib/contactIntent';
 import { Tx } from '../lib/text';
-import { Reveal, RevealItem } from '../motion/Reveal';
+import { Reveal } from '../motion/Reveal';
 import { ArrowRight } from './Icons';
 import { SteppingPath } from './Illustrations';
 import { SectionHeading } from './SectionHeading';
@@ -44,9 +44,9 @@ export function Mentorship() {
           </Reveal>
         </div>
 
-        <Reveal as="dl" group className="mentorship__list">
+        <Reveal as="dl" className="mentorship__list">
           {mentorship.items.map((item, i) => (
-            <RevealItem key={item.title} className="mentorship__item">
+            <div key={item.title} className="mentorship__item">
               <dt>
                 <span className="mentorship__num" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
@@ -56,7 +56,7 @@ export function Mentorship() {
               <dd>
                 <Tx>{item.text}</Tx>
               </dd>
-            </RevealItem>
+            </div>
           ))}
         </Reveal>
       </div>

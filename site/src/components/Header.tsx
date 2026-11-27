@@ -4,7 +4,7 @@ import { nav, profile } from '../content/site';
 import { Tx } from '../lib/text';
 import { useActiveSection } from '../lib/useActiveSection';
 import { scrollToTarget, useLenis } from '../motion/SmoothScroll';
-import { duration, ease, stagger, transition } from '../motion/tokens';
+import { duration, ease, transition } from '../motion/tokens';
 
 const ids = nav.map((n) => n.id);
 
@@ -90,7 +90,7 @@ export function Header() {
                     <motion.span
                       className="nav-desktop__indicator"
                       layoutId="nav-indicator"
-                      transition={reduce ? { duration: 0 } : transition.state}
+                      transition={reduce ? { duration: 0 } : transition.ui}
                       aria-hidden="true"
                     />
                   )}
@@ -134,14 +134,14 @@ export function Header() {
               <motion.ol
                 initial="hidden"
                 animate="visible"
-                variants={{ visible: { transition: { staggerChildren: reduce ? 0 : stagger, delayChildren: 0.05 } } }}
+                variants={{ visible: { transition: { staggerChildren: reduce ? 0 : 0.04, delayChildren: 0.03 } } }}
               >
                 {nav.map((item, i) => (
                   <motion.li
                     key={item.id}
                     variants={{
-                      hidden: { opacity: 0, y: reduce ? 0 : 12 },
-                      visible: { opacity: 1, y: 0, transition: transition.enter },
+                      hidden: { opacity: 0, y: reduce ? 0 : 10 },
+                      visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: ease.out } },
                     }}
                   >
                     <a

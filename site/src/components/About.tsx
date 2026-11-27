@@ -1,7 +1,7 @@
 import { about } from '../content/site';
 import { Tx, hasPlaceholder, plain } from '../lib/text';
 import { ScrollFill } from '../motion/SplitText';
-import { Reveal, RevealItem } from '../motion/Reveal';
+
 import { ArrowUpRight, Globe } from './Icons';
 import { SectionHeading } from './SectionHeading';
 
@@ -23,24 +23,24 @@ export function About() {
         </div>
 
         <div className="about__body">
-          <Reveal className="prose">
+          <div className="prose">
             {about.paragraphs.map((p, i) => (
               <p key={i}>
                 <Tx>{p}</Tx>
               </p>
             ))}
-          </Reveal>
+          </div>
 
-          <Reveal as="dl" group className="credentials">
+          <dl className="credentials">
             {about.credentials.map((c) => (
-              <RevealItem key={c.label} className="credentials__row">
+              <div key={c.label} className="credentials__row">
                 <dt>{c.label}</dt>
                 <dd>
                   <Tx>{c.value}</Tx>
                 </dd>
-              </RevealItem>
+              </div>
             ))}
-            <RevealItem className="credentials__row">
+            <div className="credentials__row">
               <dt>Áreas de atuação</dt>
               <dd>
                 <ul className="tags">
@@ -51,8 +51,8 @@ export function About() {
                   ))}
                 </ul>
               </dd>
-            </RevealItem>
-          </Reveal>
+            </div>
+          </dl>
 
           {about.links.length > 0 ? (
             <ul className="inline-links">
@@ -72,7 +72,7 @@ export function About() {
             </p>
           )}
 
-          <Reveal className="availability">
+          <div className="availability">
             <h3 className="availability__title">
               <Globe />
               Onde atendo
@@ -87,7 +87,7 @@ export function About() {
                 </div>
               ))}
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

@@ -1,9 +1,10 @@
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useMedia } from '../lib/useMedia';
 import { books, shop, type Book } from '../content/books';
 import { Tx, plain } from '../lib/text';
 import { Reveal } from '../motion/Reveal';
-import { ease, duration, stagger, transition } from '../motion/tokens';
+import { transition } from '../motion/tokens';
 import { BookCover } from './BookCover';
 import { ArrowUpRight } from './Icons';
 import { SectionHeading } from './SectionHeading';
@@ -59,7 +60,7 @@ export function Shop() {
                     <motion.span
                       layoutId="tab-pill"
                       className="tabs__pill"
-                      transition={reduce ? { duration: 0 } : transition.state}
+                      transition={reduce ? { duration: 0 } : transition.ui}
                       aria-hidden="true"
                     />
                   )}
@@ -71,46 +72,33 @@ export function Shop() {
           </Reveal>
         </div>
 
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={tab}
-            id={`panel-${tab}`}
-            role="tabpanel"
-            aria-labelledby={`tab-${tab}`}
-            tabIndex={0}
-            className="shelf-panel"
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            variants={{
-              hidden: {},
-              visible: { transition: { staggerChildren: reduce ? 0 : stagger } },
-              exit: { opacity: 0, transition: { duration: duration.fast } },
-            }}
-          >
-            <ul className={`shelf shelf--${tab}`}>
+        {/* Troca de aba quase instantânea (também acionada pelo teclado): só um crossfade curto. */}
+        <motion.div
+          key={tab}
+          id={`panel-${tab}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${tab}`}
+          tabIndex={0}
+          className="shelf-panel"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.15, ease: 'easeOut' }}
+        >
+          <ul className={`shelf shelf--${tab}`}>
             {list.map((book) => (
-              <motion.li
-                key={book.id}
-                className="shelf__item"
-                variants={{
-                  hidden: { opacity: 0, y: reduce ? 0 : 14 },
-                  visible: { opacity: 1, y: 0, transition: { duration: duration.base, ease: ease.out } },
-                }}
-              >
+              <li key={book.id} className="shelf__item">
                 <BookCard book={book} />
-              </motion.li>
+              </li>
             ))}
-            </ul>
-          </motion.div>
-        </AnimatePresence>
+          </ul>
+        </motion.div>
 
-        <Reveal className="shop__notes">
+        <div className="shop__notes">
           <p>{shop.disclosure}</p>
           <p>
             <Tx>{shop.affiliateNote}</Tx>
           </p>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -122,13 +110,9 @@ function BookCard({ book }: { book: Book }) {
 
   return (
     <article className="book">
-      <motion.div
-        className="book__cover-wrap"
-        whileHover={reduce ? undefined : { y: -6, rotate: -0.6 }}
-        transition={transition.feedback}
-      >
+      <TiltCover reduce={!!reduce}>
         <BookCover book={book} />
-      </motion.div>
+      </TiltCover>
       <div className="book__body">
         <p className={`badge badge--${book.category}`}>{book.category === 'authored' ? 'Autoral' : 'Recomendado'}</p>
         <h3 className="book__title">
@@ -174,5 +158,44 @@ function BookCard({ book }: { book: Book }) {
         </div>
       </div>
     </article>
+  );
+}
+
+/**
+ * Capa que se inclina levemente na direção do ponteiro, com mola (decorativo).
+ * Só com mouse/trackpad: em toque e com "reduzir movimento" fica parada.
+ */
+function TiltCover({ children, reduce }: { children: ReactNode; reduce: boolean }) {
+  const fine = useMedia('(hover: hover) and (pointer: fine)');
+  const active = fine && !reduce;
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const spring = { stiffness: 160, damping: 18, mass: 0.6 };
+  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-9, 9]), spring);
+  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [7, -7]), spring);
+  const lift = useSpring(0, spring);
+
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width - 0.5);
+    py.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onLeave = () => {
+    px.set(0);
+    py.set(0);
+    lift.set(0);
+  };
+
+  return (
+    <div
+      className="book__stage"
+      onPointerMove={active ? onMove : undefined}
+      onPointerEnter={active ? () => lift.set(-8) : undefined}
+      onPointerLeave={active ? onLeave : undefined}
+    >
+      <motion.div className="book__cover-wrap" style={active ? { rotateX, rotateY, y: lift } : undefined}>
+        {children}
+      </motion.div>
+    </div>
   );
 }

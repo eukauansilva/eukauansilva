@@ -17,10 +17,12 @@ export function Contact() {
             eyebrow="Contato"
             id="contato-title"
             title="Vamos conversar"
+            size="xl"
+            split
             lead="Escreva para tirar dúvidas, saber sobre disponibilidade ou conhecer a mentoria — do Brasil ou de onde você estiver."
           />
 
-          <Reveal as="ul" className="channels">
+          <ul className="channels">
             <li>
               <Mail />
               <div>
@@ -79,9 +81,9 @@ export function Contact() {
                 </span>
               )}
             </li>
-          </Reveal>
+          </ul>
 
-          <Reveal className="next-steps">
+          <div className="next-steps">
             <h3>O que acontece depois</h3>
             <ol>
               <li>Sua mensagem chega diretamente a mim, sem intermediários comerciais.</li>
@@ -91,16 +93,16 @@ export function Contact() {
               <li>Se fizer sentido, combinamos os próximos passos e esclareço condições e disponibilidade.</li>
             </ol>
             <p className="small muted">{contact.timezoneNote}</p>
-          </Reveal>
+          </div>
 
-          <Reveal className="emergency" as="div">
+          <div className="emergency">
             <h3>Em uma situação de crise</h3>
             <p>
               Este site e este formulário <strong>não oferecem atendimento de emergência</strong>. No Brasil, procure o
               CVV pelo telefone <a href="tel:188">188</a> (24 horas, gratuito) ou o SAMU pelo{' '}
               <a href="tel:192">192</a>. Fora do Brasil, ligue para o serviço de emergência local.
             </p>
-          </Reveal>
+          </div>
         </div>
 
         <Reveal className="contact__form-wrap">
