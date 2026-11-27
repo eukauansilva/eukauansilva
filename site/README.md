@@ -38,7 +38,8 @@ O formulário envia uma requisição `POST` com JSON para o endereço definido e
 | `src/privacy/PrivacyPage.tsx` | Modelo de Política de Privacidade, que precisa de revisão jurídica |
 | `index.html` / `politica-de-privacidade.html` | `<title>` e meta descrição (trocar "Nome Sobrenome") |
 | `public/` | Retrato (`profile.portrait`) e capas oficiais (`cover.src`) |
-| `src/components/Illustrations.tsx` | Ilustrações provisórias em SVG (topo, projetos, mentoria, fechamento), sem pessoas. Substitua pelo retrato e por fotos reais dos projetos. |
+| `public/fotos/` + `photos` e `projects[].image` em `src/content/site.ts` | Fotos **ilustrativas geradas por IA no Canva** (topo, três projetos e bloco final), sem pessoas. Não retratam a/o profissional, o consultório real nem os projetos reais: substitua por fotos próprias antes de publicar. A legenda do topo avisa que a foto é ilustrativa. |
+| `src/components/Illustrations.tsx` | Diagrama em SVG da Mentoria (degraus numerados). |
 
 Regras para o conteúdo:
 

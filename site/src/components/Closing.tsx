@@ -1,7 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
 import { ArrowRight } from './Icons';
-import { MorningWindow } from './Illustrations';
+import { photos } from '../content/site';
 
 /**
  * Fechamento em tipografia grande (como o "Ends Here" da referência): as palavras chegam
@@ -20,7 +20,7 @@ export function Closing() {
   return (
     <section ref={ref} className="closing" aria-labelledby="closing-title">
       <motion.div className="closing__shape" style={{ scale: shape }} aria-hidden="true">
-        <MorningWindow />
+        <img src={photos.closing.src} alt="" width={1088} height={1456} loading="lazy" decoding="async" />
       </motion.div>
       <div className="container closing__inner">
         <h2 id="closing-title" className="closing__title">

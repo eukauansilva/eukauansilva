@@ -1,12 +1,11 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
-import { hero, profile } from '../content/site';
+import { hero, photos, profile } from '../content/site';
 import { Tx } from '../lib/text';
 import { useIntroDone } from '../motion/Intro';
 import { SplitWords } from '../motion/SplitText';
 import { duration, ease, stagger } from '../motion/tokens';
 import { ArrowRight } from './Icons';
-import { ListeningRoom } from './Illustrations';
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -86,8 +85,9 @@ export function Hero() {
         <motion.div className="hero__visual" style={{ y: frameY }}>
           <motion.figure
             className="arch"
-            initial={reduce ? false : { clipPath: 'inset(100% 0% 0% 0%)' }}
-            animate={ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
+            // A foto (elemento de LCP) é pintada de imediato; só assenta com um zoom leve.
+            initial={reduce ? false : { scale: 1.04 }}
+            animate={ready ? { scale: 1 } : undefined}
             transition={{ duration: duration.slower, ease: ease.out, delay: 0.15 }}
           >
             {profile.portrait.src ? (
@@ -100,9 +100,9 @@ export function Hero() {
               />
             ) : (
               <>
-                <ListeningRoom />
+                <img src={photos.hero.src} alt={photos.hero.alt} width={1088} height={1456} fetchPriority="high" />
                 <figcaption className="arch__caption">
-                  <mark className="ph">Ilustração provisória — substituir pelo retrato profissional</mark>
+                  <mark className="ph">Foto ilustrativa gerada — substituir pelo retrato profissional</mark>
                 </figcaption>
               </>
             )}

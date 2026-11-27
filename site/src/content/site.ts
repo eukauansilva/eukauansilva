@@ -21,6 +21,15 @@ export const profile = {
   portrait: { src: '', alt: '' },
 };
 
+/**
+ * Fotos ilustrativas geradas por IA (Canva), sem pessoas. Não retratam a/o profissional,
+ * o consultório real nem os projetos reais: substitua por fotos próprias quando houver.
+ */
+export const photos = {
+  hero: { src: 'fotos/canto-de-escuta.webp', alt: 'Poltrona clara ao lado de uma janela com luz suave, planta e mesinha com uma xícara' },
+  closing: { src: 'fotos/janela-manha.webp', alt: '' },
+};
+
 export const hero = {
   /** Texto provisório (sem afirmações factuais). Reescrever a partir do posicionamento real. */
   headline: ['Um espaço de escuta', 'para pensar, com calma,', 'o que importa.'],
@@ -68,6 +77,8 @@ export type Project = {
   status: string;
   description: string;
   href: string;
+  /** Imagem do projeto. As atuais são ilustrativas (geradas); troque por fotos reais. */
+  image?: { src: string; alt: string };
 };
 
 export const projects: Project[] = [
@@ -79,6 +90,7 @@ export const projects: Project[] = [
     description:
       '[[Descrição em duas ou três frases: objetivo do projeto, contexto e público envolvido.]]',
     href: '',
+    image: { src: 'fotos/projeto-roda.webp', alt: 'Vista de cima de uma roda de assentos vazios ao redor de uma planta' },
   },
   {
     title: '[[Título da iniciativa educativa]]',
@@ -87,6 +99,7 @@ export const projects: Project[] = [
     status: '[[Concluído]]',
     description: '[[Descrição breve da iniciativa e do seu propósito.]]',
     href: '',
+    image: { src: 'fotos/projeto-estudo.webp', alt: 'Livro aberto, caderno verde, lápis e xícara de chá sobre mesa de madeira' },
   },
   {
     title: '[[Título da publicação ou parceria]]',
@@ -95,6 +108,7 @@ export const projects: Project[] = [
     status: '[[Publicado]]',
     description: '[[Descrição breve e, se houver, onde a publicação pode ser lida.]]',
     href: '',
+    image: { src: 'fotos/projeto-publicacao.webp', alt: 'Folhas impressas presas por um clipe, com uma caneta-tinteiro ao lado' },
   },
 ];
 

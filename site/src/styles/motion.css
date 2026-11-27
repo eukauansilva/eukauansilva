@@ -152,6 +152,7 @@
   inset: 0;
 }
 
+.pin__art img,
 .pin__art svg {
   width: 100%;
   height: 100%;
@@ -246,9 +247,22 @@
   z-index: 0;
 }
 
-.closing__shape svg {
+.closing__shape img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+}
+
+.project-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-art--empty {
+  width: 100%;
+  height: 100%;
+  background: var(--paper-deep);
 }
 
 .closing__inner {

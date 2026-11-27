@@ -7,7 +7,6 @@ import { Tx, plain } from '../lib/text';
 import { Reveal, RevealItem } from '../motion/Reveal';
 import { ease } from '../motion/tokens';
 import { ArrowUpRight } from './Icons';
-import { CircleOfChairs, PaperStack, StudyTable } from './Illustrations';
 import { SectionHeading } from './SectionHeading';
 
 /**
@@ -207,10 +206,9 @@ function ProjectLink({ href, title, compact }: { href: string; title: string; co
   );
 }
 
-/** Ilustração provisória por projeto (substituir por imagens reais dos projetos). */
-const projectArt = [CircleOfChairs, StudyTable, PaperStack];
-
+/** Imagem do projeto (as atuais são fotos ilustrativas geradas). */
 function ProjectArt({ i }: { i: number }) {
-  const Art = projectArt[i % projectArt.length];
-  return <Art />;
+  const img = projects[i]?.image;
+  if (!img) return <div className="project-art--empty" />;
+  return <img className="project-photo" src={img.src} alt={img.alt} width={1200} height={900} loading="lazy" decoding="async" />;
 }
