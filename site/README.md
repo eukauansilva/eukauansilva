@@ -192,7 +192,7 @@ Na página inicial são publicados apenas `Person` (nome "Tatiane Cori", profiss
 - **`LocalBusiness`/`MedicalBusiness`:** não há endereço físico. Endereço inventado viola as diretrizes do Google.
 - **Avaliações:** não há avaliações reais. Além disso, o Código de Ética do CFP veda depoimentos de pacientes em publicidade.
 
-Depois de inserir o número do CRP, ele pode entrar no `Person` (por exemplo, em `hasCredential`).
+O registro profissional (CRP 06/122633) está no `Person`, em `hasCredential`.
 
 ### Passo a passo no Google Search Console (após publicar)
 

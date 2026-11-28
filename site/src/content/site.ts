@@ -15,7 +15,7 @@ export const profile = {
   name: 'Tatiane Cori',
   role: 'Psicóloga',
   /** Número de inscrição no Conselho Regional de Psicologia, ex.: "CRP 06/123456". */
-  crp: '[[CRP 00/00000]]',
+  crp: 'CRP 06/122633',
   /** Retrato profissional aprovado. Deixe `src` vazio até receber a foto real. */
   portrait: { src: '', alt: '' },
 };

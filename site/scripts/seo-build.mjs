@@ -59,7 +59,17 @@ for (const page of pages) {
   if (page.name === 'index') {
     if (VERIFY) head.push(`<meta name="google-site-verification" content="${esc(VERIFY)}" />`);
     // Dados estruturados mínimos e verdadeiros: a pessoa (psicóloga) e o site.
-    const person = { '@type': 'Person', name: 'Tatiane Cori', jobTitle: 'Psicóloga' };
+    const person = {
+      '@type': 'Person',
+      name: 'Tatiane Cori',
+      jobTitle: 'Psicóloga',
+      hasCredential: {
+        '@type': 'EducationalOccupationalCredential',
+        name: 'CRP 06/122633',
+        credentialCategory: 'Registro profissional',
+        recognizedBy: { '@type': 'Organization', name: 'Conselho Regional de Psicologia da 6ª Região (CRP-06)' },
+      },
+    };
     if (SITE) Object.assign(person, { '@id': `${SITE}/#tatiane-cori`, url: `${SITE}/`, image: `${SITE}/fotos/tatiane-cori.webp` });
     const graph = [person];
     if (SITE) graph.push({ '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Tatiane Cori · Psicóloga', inLanguage: 'pt-BR', publisher: { '@id': `${SITE}/#tatiane-cori` } });
