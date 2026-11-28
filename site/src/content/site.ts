@@ -65,7 +65,7 @@ export const about = {
   links: [] as Link[],
   availability: [
     {
-      title: 'No Brasil',
+      title: 'No Brasil e para Brasileiros no exterior',
       text: 'Atendimento online: terapia individual e mentoria com terapia em grupo.',
     },
     {
