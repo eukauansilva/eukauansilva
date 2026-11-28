@@ -28,7 +28,7 @@ function Buy({ variant = 'primary', label = 'Quero ler o livro' }: { variant?: '
   );
 }
 
-function BuyMeta() {
+function BuyMeta({ guarantee = true }: { guarantee?: boolean }) {
   return (
     <p className="buy__meta">
       <span>
@@ -36,8 +36,12 @@ function BuyMeta() {
       </span>
       <span aria-hidden="true">·</span>
       <span>Compra segura pela Hotmart</span>
-      <span aria-hidden="true">·</span>
-      <span>Garantia de 7 dias</span>
+      {guarantee && (
+        <>
+          <span aria-hidden="true">·</span>
+          <span>Garantia de 7 dias</span>
+        </>
+      )}
     </p>
   );
 }
@@ -423,23 +427,24 @@ export function LivroPage() {
                 Entender o que você viveu <em>começa por uma página.</em>
               </h2>
               <p className="lp-lead lp-lead--center">
-                Você não precisa ter todas as respostas hoje. Basta dar o primeiro passo — no seu ritmo, com a orientação de
-                uma psicóloga e 7 dias de garantia para decidir, com calma, se este livro é para você.
+                Neste livro, a psicóloga Tatiane Cori traduz o conhecimento técnico sobre o transtorno de personalidade
+                narcisista em uma leitura clara e acolhedora — com o mesmo cuidado de quem acompanha, na terapia online,
+                pessoas no Brasil e no exterior. Comece hoje, no seu ritmo.
               </p>
               <ul className="lp-close__assurances">
                 <li>
+                  <Check size={16} /> Escrito por psicóloga com registro no CRP
+                </li>
+                <li>
+                  <Check size={16} /> Base técnica, linguagem acolhedora
+                </li>
+                <li>
                   <Check size={16} /> Leitura no seu tempo
-                </li>
-                <li>
-                  <Check size={16} /> Escrito por psicóloga
-                </li>
-                <li>
-                  <Check size={16} /> 7 dias de garantia
                 </li>
               </ul>
               <div className="buy buy--center">
                 <Buy label="Quero começar a entender" />
-                <BuyMeta />
+                <BuyMeta guarantee={false} />
               </div>
             </div>
           </section>
