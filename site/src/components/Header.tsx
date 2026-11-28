@@ -64,12 +64,7 @@ export function Header() {
     <header className={`site-header${scrolled || open ? ' is-solid' : ''}`}>
       <div className="site-header__inner container">
         <a className="brand" href="#inicio">
-          <span className="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="28" height="28">
-              <path d="M9 25V14a7 7 0 0 1 14 0v11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-              <circle cx="16" cy="19" r="1.8" fill="var(--accent)" />
-            </svg>
-          </span>
+          <img className="brand__logo" src="marca/tc-112.webp" alt="" width={124} height={112} />
           <span className="brand__text">
             <span className="brand__name">
               <Tx>{profile.name}</Tx>

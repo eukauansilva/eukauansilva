@@ -88,9 +88,10 @@
   }
 }
 
-.brand__mark {
+.brand__logo {
   flex: none;
-  color: var(--ink);
+  height: 46px;
+  width: auto;
 }
 
 .brand__text {

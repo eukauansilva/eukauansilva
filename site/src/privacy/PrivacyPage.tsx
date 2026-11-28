@@ -17,6 +17,7 @@ export function PrivacyPage() {
       <header className="site-header is-solid">
         <div className="site-header__inner container">
           <a className="brand" href="./">
+            <img className="brand__logo" src="marca/tc-112.webp" alt="" width={124} height={112} />
             <span className="brand__text">
               <span className="brand__name">
                 <Tx>{profile.name}</Tx>
@@ -29,9 +30,7 @@ export function PrivacyPage() {
       <main id="conteudo" tabIndex={-1} className="legal container">
         <p className="eyebrow">Documento</p>
         <h1>Política de Privacidade</h1>
-        <p className="muted small">
-          <Tx>[[Modelo a ser revisado por profissional jurídico. Última atualização: dd/mm/aaaa.]]</Tx>
-        </p>
+        <p className="muted small">Última atualização: 28 de novembro de 2026.</p>
 
         <h2>1. Quem é responsável pelos dados</h2>
         <p>
@@ -43,8 +42,8 @@ export function PrivacyPage() {
         <h2>2. Quais dados são coletados</h2>
         <p>
           Apenas os dados que você informa voluntariamente no formulário de contato: nome, e-mail, se mora no Brasil ou
-          no exterior (e, neste caso, o país), assunto, forma preferida de resposta, telefone (somente se escolher
-          WhatsApp) e a mensagem.
+          no exterior (e, neste caso, o país), assunto, a forma como prefere continuar a conversa (WhatsApp ou e-mail) e a
+          mensagem.
         </p>
         <p>
           O formulário <strong>não se destina</strong> ao envio de informações de saúde ou outros dados pessoais
@@ -53,24 +52,42 @@ export function PrivacyPage() {
 
         <h2>3. Para que os dados são usados</h2>
         <p>
-          Exclusivamente para responder ao seu contato e, se for o caso, combinar os próximos passos. Os dados não são
-          usados para publicidade nem vendidos ou cedidos a terceiros.
+          Exclusivamente para responder ao seu contato e, se você quiser, agendar o atendimento (terapia individual ou
+          mentoria em grupo). Os dados não são usados para publicidade nem vendidos ou cedidos a terceiros.
         </p>
 
         <h2>4. Base legal</h2>
         <p>
-          <Tx>[[Confirmar com assessoria jurídica — ex.: consentimento (art. 7º, I) e/ou procedimentos preliminares a contrato a pedido do titular (art. 7º, V) da LGPD.]]</Tx>
+          O tratamento se apoia no art. 7º, inciso V, da Lei Geral de Proteção de Dados (Lei nº 13.709/2018), que permite
+          o tratamento necessário a procedimentos preliminares relacionados a contrato do qual o titular seja parte, a
+          pedido do titular: é você quem inicia o contato para pedir informações ou agendar um atendimento. A caixa de
+          concordância do formulário registra também o seu consentimento (art. 7º, inciso I) para o uso dos dados nessa
+          finalidade, que pode ser revogado a qualquer momento pelo contato do item 1.
         </p>
 
-        <h2>5. Compartilhamento e armazenamento</h2>
+        <h2>5. Como a mensagem chega e onde os dados ficam</h2>
         <p>
-          As mensagens são transmitidas por meio do serviço <Tx>[[nome do provedor do formulário]]</Tx>, que atua como
-          operador. <Tx>[[Informar se há transferência internacional de dados e onde ficam armazenados.]]</Tx>
+          <strong>Se você escolher WhatsApp:</strong> o site apenas monta uma mensagem com os dados preenchidos e abre o
+          WhatsApp. Nada é enviado pelo site; a mensagem só segue quando você toca em enviar, e a conversa passa a ser
+          tratada pelo WhatsApp (Meta), segundo os termos e a política de privacidade desse serviço.
+        </p>
+        <p>
+          <strong>Se você escolher e-mail:</strong> os dados são transmitidos por um serviço de envio de formulários (
+          <Tx>{contact.emailProvider}</Tx>), que atua como operador e os encaminha ao e-mail profissional. Esse serviço pode
+          armazenar os dados em servidores fora do Brasil; nesse caso, a transferência internacional ocorre apenas para
+          viabilizar o atendimento ao seu pedido.
         </p>
 
         <h2>6. Por quanto tempo os dados são mantidos</h2>
         <p>
-          <Tx>[[Definir prazo de retenção — ex.: até 12 meses após o último contato, salvo obrigação legal.]]</Tx>
+          Se o contato não resultar em atendimento, os dados recebidos pelo formulário são mantidos por até{' '}
+          <strong>12 meses após o último contato</strong> e então eliminados, conforme o art. 16 da LGPD. Você pode pedir a
+          eliminação antes desse prazo.
+        </p>
+        <p>
+          Se um atendimento for iniciado, os registros decorrentes dele passam a seguir os prazos mínimos de guarda das
+          normas do Conselho Federal de Psicologia (Resolução CFP nº 1/2009: no mínimo 5 anos), hipótese em que a
+          conservação é permitida para cumprimento de obrigação legal ou regulatória (art. 16, inciso I, da LGPD).
         </p>
 
         <h2>7. Seus direitos</h2>

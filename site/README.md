@@ -21,13 +21,27 @@ npm run check:content  # lista os itens provisórios (sai com erro enquanto houv
 
 O conteúdo de `dist/` é estático. Pode ser publicado em qualquer hospedagem estática (Netlify, Vercel, Cloudflare Pages, GitHub Pages). Como `base: './'`, ele também funciona dentro de uma subpasta.
 
-### Formulário de contato
+### Formulário de contato (WhatsApp ou e-mail)
 
-O formulário envia uma requisição `POST` com JSON para o endereço definido em `VITE_CONTACT_ENDPOINT`. Esse valor precisa estar definido no momento do build. Veja `.env.example`.
+Todo agendamento começa pelo formulário. A pessoa escolhe como quer continuar a conversa:
 
-- **Sem a variável:** o formulário valida os campos, mas **não envia nada**. Ele informa ao visitante que o envio não está configurado e indica os canais diretos. Nenhuma mensagem de sucesso falsa é exibida.
-- **Com a variável:** a mensagem de sucesso só aparece quando o servidor responde com status 2xx. Em caso de erro, o site informa a falha e mantém os dados preenchidos.
-- O formato é compatível com serviços como o Formspree ou com uma função serverless própria. Escolha o provedor e registre-o na Política de Privacidade (operador, local de armazenamento, prazo de retenção).
+- **WhatsApp (padrão):** o site monta uma mensagem com nome, e-mail, onde mora, assunto e mensagem, e abre o WhatsApp da profissional (`wa.me/5511964225900`) com tudo preenchido. **Nada é enviado pelo site:** a mensagem só segue quando a pessoa toca em enviar, e a tela diz isso. Não precisa de servidor nem de configuração.
+- **E-mail:** o formulário faz um `POST` em JSON para o endereço definido em `VITE_CONTACT_ENDPOINT`, e esse serviço entrega a mensagem no e-mail da profissional. Sem essa variável, o site informa que o envio por e-mail não está disponível e oferece continuar pelo WhatsApp. A tela só confirma o envio quando o servidor responde 2xx.
+
+#### Como ativar o envio por e-mail (Formspree, cerca de 5 minutos)
+
+1. Crie uma conta em https://formspree.io usando o **e-mail profissional** que deve receber as mensagens. O plano gratuito atende a cerca de 50 envios por mês.
+2. Crie um formulário ("New form"). O Formspree gera um endereço como `https://formspree.io/f/abcdwxyz`.
+3. Em **Settings → Domains**, restrinja o formulário ao domínio do site (proteção contra uso indevido).
+4. Configure a variável no build, localmente em `site/.env` ou nas variáveis de ambiente da hospedagem (Netlify, Vercel e outras):
+
+```bash
+VITE_CONTACT_ENDPOINT=https://formspree.io/f/abcdwxyz
+```
+
+5. Gere o build de novo (`npm run build`) e faça um envio de teste. O Formspree pede uma confirmação no primeiro envio.
+
+O campo `_subject` define o assunto do e-mail ("Novo contato pelo site — …"), e o campo `email` vira o "responder para". Se preferir outro serviço, troque `contact.emailProvider` em `src/content/site.ts`, porque a Política de Privacidade cita esse nome.
 
 ## Onde editar o conteúdo
 
@@ -38,7 +52,7 @@ O formulário envia uma requisição `POST` com JSON para o endereço definido e
 | `src/content/books.ts` | Livros autorais e recomendados, capas e lojas |
 | `src/privacy/PrivacyPage.tsx` | Modelo de Política de Privacidade, que precisa de revisão jurídica |
 | `index.html` / `politica-de-privacidade.html` | `<title>` e meta descrição (trocar "Nome Sobrenome") |
-| `public/` | Retrato (`profile.portrait`) e capas oficiais (`cover.src`) |
+| `public/` | Retrato (`profile.portrait`), capas oficiais (`cover.src`), logo em `public/marca/` e favicon |
 | `public/fotos/` + `photos` e `projects[].image` em `src/content/site.ts` | Fotos **ilustrativas geradas por IA no Canva** (topo, três projetos e bloco final), sem pessoas. Não retratam a/o profissional, o consultório real nem os projetos reais: substitua por fotos próprias antes de publicar. A legenda do topo avisa que a foto é ilustrativa. |
 | `src/components/Illustrations.tsx` | Diagrama em SVG da Mentoria (degraus numerados). |
 

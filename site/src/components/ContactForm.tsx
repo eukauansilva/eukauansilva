@@ -1,12 +1,13 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useContactIntent, type Subject } from '../lib/contactIntent';
+import { buildWhatsAppMessage, whatsappUrl } from '../lib/whatsapp';
 import { transition } from '../motion/tokens';
 import { Alert, ArrowRight, Check } from './Icons';
 
 const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() ?? '';
 
-type Status = 'idle' | 'submitting' | 'success' | 'error' | 'unconfigured';
+type Status = 'idle' | 'submitting' | 'success' | 'error' | 'unconfigured' | 'whatsapp';
 
 type Values = {
   name: string;
@@ -15,7 +16,6 @@ type Values = {
   country: string;
   subject: Subject;
   preferred: 'email' | 'whatsapp';
-  phone: string;
   message: string;
   consent: boolean;
   website: string; // honeypot anti-spam (invisível)
@@ -29,18 +29,17 @@ const initial: Values = {
   residence: '',
   country: '',
   subject: '',
-  preferred: 'email',
-  phone: '',
+  preferred: 'whatsapp',
   message: '',
   consent: false,
   website: '',
 };
 
 const subjects: { value: Subject; label: string }[] = [
-  { value: 'atendimento', label: 'Atendimento psicológico' },
-  { value: 'mentoria', label: 'Mentoria' },
+  { value: 'atendimento', label: 'Terapia online individual' },
+  { value: 'mentoria', label: 'Mentoria com terapia em grupo' },
   { value: 'projetos', label: 'Projetos e parcerias' },
-  { value: 'livros', label: 'Livros' },
+  { value: 'livros', label: 'Livro' },
   { value: 'outro', label: 'Outro assunto' },
 ];
 
@@ -53,8 +52,6 @@ function validate(v: Values): Errors {
   if (!v.residence) e.residence = 'Selecione onde você mora.';
   if (v.residence === 'exterior' && v.country.trim().length < 2) e.country = 'Informe o país em que você mora.';
   if (!v.subject) e.subject = 'Selecione o assunto.';
-  if (v.preferred === 'whatsapp' && v.phone.replace(/\D/g, '').length < 10)
-    e.phone = 'Informe o telefone com código do país e DDD, por exemplo +55 11 91234-5678.';
   if (v.message.trim().length < 10) e.message = 'Escreva uma mensagem breve (mínimo de 10 caracteres).';
   if (v.message.length > 1200) e.message = 'A mensagem deve ter no máximo 1.200 caracteres.';
   if (!v.consent) e.consent = 'É necessário concordar com o uso dos dados para responder ao contato.';
@@ -66,6 +63,7 @@ export function ContactForm() {
   const [values, setValues] = useState<Values>(initial);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>('idle');
+  const [waUrl, setWaUrl] = useState('');
   const summaryRef = useRef<HTMLDivElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -98,7 +96,28 @@ export function ContactForm() {
     // Honeypot preenchido = bot. Não envia e não informa sucesso.
     if (values.website) return;
 
+    const summary = {
+      name: values.name.trim(),
+      email: values.email.trim(),
+      residence: values.residence === 'brasil' ? 'Brasil' : values.country.trim(),
+      subject: subjects.find((s) => s.value === values.subject)?.label ?? '',
+      message: values.message.trim(),
+    };
+
+    // WhatsApp: monta a mensagem padrão e abre a conversa com a profissional.
+    // Nada é enviado pelo site: a pessoa confere e toca em "enviar" no próprio WhatsApp.
+    if (values.preferred === 'whatsapp') {
+      const url = whatsappUrl(buildWhatsAppMessage(summary));
+      setWaUrl(url);
+      window.open(url, '_blank', 'noopener');
+      setStatus('whatsapp');
+      requestAnimationFrame(() => statusRef.current?.focus());
+      return;
+    }
+
+    // E-mail: o formulário é entregue no e-mail da profissional pelo serviço configurado.
     if (!ENDPOINT) {
+      setWaUrl(whatsappUrl(buildWhatsAppMessage(summary)));
       setStatus('unconfigured');
       requestAnimationFrame(() => statusRef.current?.focus());
       return;
@@ -110,13 +129,13 @@ export function ContactForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          nome: values.name.trim(),
-          email: values.email.trim(),
-          residencia: values.residence === 'brasil' ? 'Brasil' : values.country.trim(),
-          assunto: subjects.find((s) => s.value === values.subject)?.label,
-          contato_preferido: values.preferred === 'email' ? 'E-mail' : 'WhatsApp',
-          telefone: values.preferred === 'whatsapp' ? values.phone.trim() : '',
-          mensagem: values.message.trim(),
+          _subject: `Novo contato pelo site — ${summary.subject}`,
+          nome: summary.name,
+          email: summary.email,
+          residencia: summary.residence,
+          assunto: summary.subject,
+          contato_preferido: 'E-mail',
+          mensagem: summary.message,
           consentimento_lgpd: true,
         }),
       });
@@ -124,6 +143,7 @@ export function ContactForm() {
       setStatus('success');
       setValues(initial);
     } catch {
+      setWaUrl(whatsappUrl(buildWhatsAppMessage(summary)));
       setStatus('error');
     }
     requestAnimationFrame(() => statusRef.current?.focus());
@@ -324,12 +344,12 @@ export function ContactForm() {
       </AnimatePresence>
 
       <fieldset className="field field--choices">
-        <legend>Como prefere receber a resposta?</legend>
+        <legend>Como prefere continuar a conversa?</legend>
         <div className="choices">
           {(
             [
-              ['email', 'E-mail'],
               ['whatsapp', 'WhatsApp'],
+              ['email', 'E-mail'],
             ] as const
           ).map(([val, label]) => (
             <label key={val} className="choice">
@@ -346,33 +366,11 @@ export function ContactForm() {
         </div>
       </fieldset>
 
-      <AnimatePresence initial={false}>
-        {values.preferred === 'whatsapp' && (
-          <motion.div
-            key="phone"
-            className={`field${errors.phone ? ' has-error' : ''}`}
-            initial={reduce ? false : { opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={transition.state}
-          >
-            <label htmlFor={fid('phone')}>Telefone com código do país</label>
-            <input
-              id={fid('phone')}
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              inputMode="tel"
-              placeholder="+55 11 91234-5678"
-              value={values.phone}
-              onChange={(e) => set('phone', e.target.value)}
-              aria-invalid={!!errors.phone}
-              aria-describedby={describedBy('phone')}
-            />
-            {fieldError('phone')}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <p className="field__hint form__route" id={`${uid}-route-hint`}>
+        {values.preferred === 'whatsapp'
+          ? 'Ao enviar, o WhatsApp abre com uma mensagem pronta com estes dados. Ela só é enviada quando você tocar em enviar.'
+          : 'Sua mensagem chega ao e-mail da profissional, e a resposta vem para o e-mail informado acima.'}
+      </p>
 
       <div className={`field${errors.message ? ' has-error' : ''}`}>
         <label htmlFor={fid('message')}>Mensagem</label>
@@ -419,7 +417,7 @@ export function ContactForm() {
             aria-describedby={describedBy('consent')}
           />
           <span>
-            Concordo com o uso dos meus dados exclusivamente para responder a este contato, conforme a{' '}
+            Concordo com o uso dos meus dados exclusivamente para responder a este contato e agendar o atendimento, conforme a{' '}
             <a href="./politica-de-privacidade.html">Política de Privacidade</a>.
           </span>
         </label>
@@ -435,7 +433,7 @@ export function ContactForm() {
             </>
           ) : (
             <>
-              Enviar mensagem
+              {values.preferred === 'whatsapp' ? 'Continuar no WhatsApp' : 'Enviar por e-mail'}
               <ArrowRight />
             </>
           )}
@@ -444,6 +442,22 @@ export function ContactForm() {
       </div>
 
       <div ref={statusRef} tabIndex={-1} aria-live="polite" className="form__live">
+        {status === 'whatsapp' && (
+          <div className="form-status form-status--success" role="status">
+            <Check size={22} />
+            <div>
+              <h3>Sua mensagem está pronta no WhatsApp</h3>
+              <p>
+                Abrimos o WhatsApp da profissional com a mensagem preenchida. <strong>Confira e toque em enviar</strong> para
+                concluir — até lá, nada foi enviado.
+              </p>
+              <a className="button button--small" href={waUrl} target="_blank" rel="noopener noreferrer">
+                Abrir o WhatsApp novamente
+                <ArrowRight />
+              </a>
+            </div>
+          </div>
+        )}
         {status === 'error' && (
           <div className="form-status form-status--error" role="alert">
             <Alert size={22} />
@@ -451,8 +465,14 @@ export function ContactForm() {
               <h3>Não foi possível enviar</h3>
               <p>
                 Sua mensagem <strong>não foi enviada</strong> por uma falha de conexão ou do serviço de envio. Seus dados
-                continuam preenchidos — tente novamente em instantes ou use um dos canais diretos ao lado.
+                continuam preenchidos — tente novamente em instantes ou continue pelo WhatsApp.
               </p>
+              {waUrl && (
+                <a className="button button--small" href={waUrl} target="_blank" rel="noopener noreferrer">
+                  Continuar no WhatsApp
+                  <ArrowRight />
+                </a>
+              )}
             </div>
           </div>
         )}
@@ -460,11 +480,17 @@ export function ContactForm() {
           <div className="form-status form-status--error" role="alert">
             <Alert size={22} />
             <div>
-              <h3>Envio pelo formulário indisponível</h3>
+              <h3>Envio por e-mail indisponível no momento</h3>
               <p>
-                O envio por este formulário ainda não foi configurado, portanto <strong>nenhuma mensagem foi enviada</strong>.
-                Use um dos canais diretos ao lado.
+                O envio por e-mail ainda não foi configurado, portanto <strong>nenhuma mensagem foi enviada</strong>. Você pode
+                continuar pelo WhatsApp com a mesma mensagem.
               </p>
+              {waUrl && (
+                <a className="button button--small" href={waUrl} target="_blank" rel="noopener noreferrer">
+                  Continuar no WhatsApp
+                  <ArrowRight />
+                </a>
+              )}
             </div>
           </div>
         )}

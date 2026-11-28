@@ -66,11 +66,11 @@ export const about = {
   availability: [
     {
       title: 'No Brasil',
-      text: 'Atendimento online: terapia individual e mentoria com terapia em grupo. [[Forma de agendamento a confirmar.]]',
+      text: 'Atendimento online: terapia individual e mentoria com terapia em grupo.',
     },
     {
-      title: 'Brasileiros no exterior',
-      text: '[[Confirmar se e como o atendimento a brasileiros que vivem fora do país é oferecido, conforme as normas vigentes do Conselho Federal de Psicologia e a legislação do país de residência.]]',
+      title: 'Como agendar',
+      text: 'Pelo formulário de contato. Você escolhe receber a resposta pelo WhatsApp ou por e-mail.',
     },
   ],
 };
@@ -85,7 +85,7 @@ export const services = [
   },
   {
     title: 'Mentoria online com terapia em grupo',
-    text: '12 sessões ao longo de 3 meses, online e em grupo. Várias formas de pagamento.',
+    text: '12 sessões ao longo de 3 meses, online e em grupo. Cartão, PIX e, no exterior, transferência internacional ou link de pagamento.',
     href: '#mentoria',
     cta: 'Conhecer a mentoria',
   },
@@ -151,9 +151,9 @@ export const mentorship = {
     { title: 'Objetivo', text: '[[O que a pessoa desenvolve ao longo da mentoria.]]' },
     { title: 'Temas', text: '[[Principais temas trabalhados.]]' },
     { title: 'Formato', text: 'Online, com terapia em grupo.' },
-    { title: 'Duração e frequência', text: '12 sessões ao longo de 3 meses. [[Periodicidade — ex.: semanal.]]' },
+    { title: 'Duração e frequência', text: '12 sessões ao longo de 3 meses. A periodicidade é combinada com cada grupo.' },
     { title: 'Requisitos', text: '[[Pré-requisitos ou critérios de participação, se houver.]]' },
-    { title: 'Investimento e inscrição', text: 'Várias formas de pagamento. [[Detalhar: valor, Pix, cartão, parcelamento — ou “informações enviadas mediante contato”.]]' },
+    { title: 'Investimento e inscrição', text: 'No Brasil: cartão de crédito, cartão de débito e PIX. No exterior: transferência bancária internacional e link de pagamento.' },
   ],
 };
 
@@ -162,7 +162,9 @@ export const contact = {
   email: '',
   emailPlaceholder: '[[contato@seudominio.com.br]]',
   /** WhatsApp no formato internacional, só dígitos, ex.: '5511999999999'. Vazio = não exibe link. */
-  whatsapp: '',
+  whatsapp: '5511964225900',
+  /** Serviço que entrega o formulário no e-mail da profissional (ver README: "Formulário por e-mail"). */
+  emailProvider: 'Formspree',
   whatsappPlaceholder: '[[+55 (00) 00000-0000]]',
   /** Link de agendamento externo, se existir. */
   bookingUrl: '',

@@ -1,4 +1,5 @@
 import { contact } from '../content/site';
+import { formatPhone } from '../lib/whatsapp';
 import { Tx } from '../lib/text';
 import { Reveal } from '../motion/Reveal';
 import { ContactForm } from './ContactForm';
@@ -6,7 +7,7 @@ import { ArrowUpRight, Calendar, Chat, Mail } from './Icons';
 import { SectionHeading } from './SectionHeading';
 
 export function Contact() {
-  const waLabel = contact.whatsapp ? `+${contact.whatsapp}` : '';
+  const waLabel = contact.whatsapp ? formatPhone(contact.whatsapp) : '';
 
   return (
     <section id="contato" className="section contact" aria-labelledby="contato-title">
@@ -86,11 +87,12 @@ export function Contact() {
           <div className="next-steps">
             <h3>O que acontece depois</h3>
             <ol>
-              <li>Sua mensagem chega diretamente a mim, sem intermediários comerciais.</li>
+              <li>Você preenche o formulário e escolhe continuar pelo WhatsApp ou por e-mail.</li>
               <li>
-                Respondo pelo canal que você preferir, <Tx>{contact.responseTime}</Tx>.
+                Pelo WhatsApp, a conversa já começa com os seus dados; por e-mail, respondo no endereço informado,{' '}
+                <Tx>{contact.responseTime}</Tx>.
               </li>
-              <li>Se fizer sentido, combinamos os próximos passos e esclareço condições e disponibilidade.</li>
+              <li>Combinamos o horário, o formato e a forma de pagamento — do Brasil ou do exterior.</li>
             </ol>
             <p className="small muted">{contact.timezoneNote}</p>
           </div>
