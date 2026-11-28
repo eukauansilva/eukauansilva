@@ -43,6 +43,12 @@ export const hero = {
 };
 
 export const about = {
+  /**
+   * Foto da profissional na seção Sobre mim (retrato real e aprovado).
+   * Coloque o arquivo em public/fotos/ e preencha src, ex.: 'fotos/retrato-sobre.webp'.
+   * Enquanto `src` estiver vazio, o site mostra um quadro reservado.
+   */
+  photo: { src: '', alt: '[[Retrato de Nome Sobrenome]]' },
   quote: '[[Uma frase curta que sintetize sua forma de trabalhar.]]',
   paragraphs: [
     '[[Parágrafo 1 — trajetória: como chegou à psicologia e o que orienta o seu trabalho.]]',

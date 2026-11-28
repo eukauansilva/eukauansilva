@@ -34,6 +34,7 @@ O formulário envia uma requisição `POST` com JSON para o endereço definido e
 | Arquivo | O que contém |
 |---|---|
 | `src/content/site.ts` | Perfil, textos do topo, Sobre mim, projetos, mentoria, contatos e navegação |
+| `about.photo` em `src/content/site.ts` | Foto da profissional na seção Sobre mim: coloque o retrato em `public/fotos/` e preencha `src` e `alt`. Sem foto, aparece um quadro reservado em arco. |
 | `src/content/books.ts` | Livros autorais e recomendados, capas e lojas |
 | `src/privacy/PrivacyPage.tsx` | Modelo de Política de Privacidade, que precisa de revisão jurídica |
 | `index.html` / `politica-de-privacidade.html` | `<title>` e meta descrição (trocar "Nome Sobrenome") |

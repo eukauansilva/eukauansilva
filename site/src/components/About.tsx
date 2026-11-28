@@ -1,5 +1,6 @@
 import { about } from '../content/site';
 import { Tx, hasPlaceholder, plain } from '../lib/text';
+import { Reveal } from '../motion/Reveal';
 import { ScrollFill } from '../motion/SplitText';
 
 import { ArrowUpRight, Globe } from './Icons';
@@ -20,6 +21,7 @@ export function About() {
       <div className="container about__grid">
         <div className="about__aside">
           <SectionHeading index="01" eyebrow="Sobre mim" id="sobre-title" title="Trajetória, formação e forma de trabalhar" />
+          <PortraitFrame />
         </div>
 
         <div className="about__body">
@@ -91,5 +93,30 @@ export function About() {
         </div>
       </div>
     </section>
+  );
+}
+
+/** Quadro do retrato da profissional. Sem foto, mostra um espaço reservado (nunca uma pessoa gerada). */
+function PortraitFrame() {
+  const { src, alt } = about.photo;
+  return (
+    <Reveal className="about__portrait">
+      <figure className={`portrait${src ? '' : ' portrait--empty'}`}>
+        {src ? (
+          <img src={src} alt={plain(alt)} width={900} height={1125} loading="lazy" decoding="async" />
+        ) : (
+          <div className="portrait__placeholder">
+            <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+              <circle cx="24" cy="18" r="8" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              <path d="M9 41c2.5-8 8.4-12 15-12s12.5 4 15 12" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            </svg>
+            <p>
+              <mark className="ph">Foto da profissional</mark>
+            </p>
+            <p className="portrait__hint">Retrato vertical (4:5), a ser enviado</p>
+          </div>
+        )}
+      </figure>
+    </Reveal>
   );
 }
