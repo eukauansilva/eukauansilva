@@ -164,6 +164,61 @@ O que foi adaptado em relação à referência:
 
 > As APIs do Motion foram conferidas nas definições de tipos do pacote instalado (`motion@14`).
 
+## SEO e Google Search Console
+
+### Como o SEO funciona neste projeto
+
+- **HTML pré-renderizado no build.** O `npm run build` gera as três páginas com o conteúdo já no HTML (sem depender de JavaScript para ser lido). O fluxo é: build do cliente (Vite), build SSR de `src/entry-server.tsx` e, por fim, `scripts/seo-build.mjs`, que injeta o HTML de cada página em `<div id="root">`. No navegador, o React substitui esse HTML pela versão interativa (CLS medido: 0).
+- **Metadados por página** ficam no `<head>` de `index.html`, `livro.html` e `politica-de-privacidade.html`: `title`, `description`, Open Graph e `twitter:card`.
+- **Inseridos no build, e só com o domínio definido:** `canonical`, `og:url`, `og:image` (imagens em `public/og/`, 1200×630), `sitemap.xml` e o JSON-LD.
+- **`robots.txt`** é sempre gerado (`Allow: /`). Ele só cita o sitemap quando o domínio está definido.
+- **A política de privacidade** é indexável, mas fica fora do sitemap de propósito, porque não é uma página de entrada.
+
+### Variáveis do build (configure na hospedagem)
+
+| Variável | Obrigatória | Para que serve |
+| --- | --- | --- |
+| `SITE_URL` | **Sim, antes de publicar** | Domínio final com `https://` e sem barra no fim, por exemplo `https://www.dominio.com.br`. Sem ela, o build avisa e não gera `canonical`, `og:url`, `og:image` nem `sitemap.xml`. |
+| `CLEAN_URLS` | Não | `true` faz o canonical e o sitemap usarem `/livro` em vez de `/livro.html`. Ative só se a hospedagem servir URLs sem `.html` (Netlify, Vercel e Cloudflare Pages servem) **e** redirecionar a versão `.html`; caso contrário, deixe desligado. |
+| `GOOGLE_SITE_VERIFICATION` | Não | Código da meta tag do Search Console (apenas o valor de `content`). É inserido somente na página inicial. Não é necessário se a verificação for feita por DNS. |
+
+O domínio de produção e a hospedagem **ainda não foram definidos**. Por isso, nenhum domínio está escrito no código.
+
+### Dados estruturados (JSON-LD)
+
+Na página inicial são publicados apenas `Person` (nome "Tatiane Cori", profissão "Psicóloga" e foto) e `WebSite`. Não foram publicados:
+
+- **`Book`/`Product`/`Offer`:** o título, a capa, o preço e o link da Hotmart ainda não foram confirmados. Adicione-os somente com os dados reais.
+- **`LocalBusiness`/`MedicalBusiness`:** não há endereço físico. Endereço inventado viola as diretrizes do Google.
+- **Avaliações:** não há avaliações reais. Além disso, o Código de Ética do CFP veda depoimentos de pacientes em publicidade.
+
+Depois de inserir o número do CRP, ele pode entrar no `Person` (por exemplo, em `hasCredential`).
+
+### Passo a passo no Google Search Console (após publicar)
+
+1. **Publique** o site com `SITE_URL` definido e confira, no endereço real, `https://SEU-DOMINIO/robots.txt` e `https://SEU-DOMINIO/sitemap.xml`.
+2. **Crie a propriedade** em https://search.google.com/search-console usando a conta Google da profissional.
+   - **Recomendado: propriedade de Domínio.** Ela cobre `www`, sem `www`, `http` e `https`. O Google mostra um registro **TXT**, que deve ser adicionado no DNS do domínio (no registrador ou no Cloudflare). A propagação pode levar de minutos a horas.
+   - **Alternativa: Prefixo do URL.** Escolha "Tag HTML", copie apenas o valor de `content`, coloque-o em `GOOGLE_SITE_VERIFICATION`, gere o build, publique e clique em "Verificar". Mantenha a variável depois: se a tag sair, a verificação cai.
+3. **Envie o sitemap:** acesse **Sitemaps** e informe `sitemap.xml`. O status "Processado" pode levar alguns dias.
+4. **Inspecione as URLs:** em **Inspeção de URL**, verifique `/` e `/livro.html` (ou `/livro`). Use "Testar URL publicado" e confira se a captura mostra o conteúdo. Em seguida, clique em **Solicitar indexação**.
+5. **Acompanhe** os relatórios **Páginas** (indexação) e **Desempenho** depois de 1 a 2 semanas. A indexação e a posição nos resultados não são garantidas: dependem do Google.
+
+### Perfil da Empresa no Google (Google Business Profile)
+
+O Google exige contato presencial com clientes, seja num endereço físico ou numa área de atendimento. Um atendimento **exclusivamente online geralmente não é elegível**. Se houver consultório presencial, é possível criar o perfil com o endereço real e então adicionar `LocalBusiness` ao JSON-LD. Nunca use endereço fictício ou virtual.
+
+### Privacidade e medição
+
+Nenhum analytics, pixel ou gravação de sessão foi adicionado. Se a profissional quiser medir visitas no futuro, prefira uma ferramenta sem cookies (por exemplo, Plausible ou Cloudflare Web Analytics), atualize a Política de Privacidade e avalie a necessidade de consentimento antes.
+
+### Recomendações futuras
+
+- Preencher o CRP, o título e a capa do livro e o link da Hotmart. Depois disso, adicionar `Book` com `offers` e trocar `og-livro.jpg` pela capa.
+- Se a hospedagem permitir, ativar `CLEAN_URLS` com redirecionamento 301 de `.html` → sem extensão.
+- Considerar a hidratação (`hydrateRoot`) no lugar de `createRoot` quando os dados forem definitivos. Isso reaproveitaria o HTML pré-renderizado em vez de substituí-lo.
+- Conteúdo novo (artigos, perguntas frequentes) só deve entrar se for escrito pela profissional e tiver valor real para quem lê, nunca para repetir palavras-chave.
+
 ## Verificações realizadas
 
 Os testes foram automatizados com Playwright e Chromium sobre o build de produção (`vite preview`), totalizando 41 de 41 verificações aprovadas (versão com o movimento da referência):
@@ -185,13 +240,14 @@ Os testes foram automatizados com Playwright e Chromium sobre o build de produç
 - **axe e a frase que "acende":** as palavras ainda apagadas (18%) foram excluídas da checagem de contraste do axe. Isso é intencional: o texto fica totalmente aceso antes de chegar ao meio da tela, e a frase completa existe em texto oculto para leitores de tela.
 - **Desempenho (medição local, após o refino visual):** LCP de cerca de 0,18 s no desktop (foto do topo) e de cerca de 0,7 s no mobile lento; CLS 0. Antes: LCP de cerca de 0,13 s no desktop e de cerca de 0,74 s no mobile com CPU 4× mais lenta e rede limitada. CLS de 0,015 a 0,03. Durante o carregamento das fontes, o título do topo e o texto da abertura ficam ocultos, porque a troca de fonte quebrava as linhas de outro jeito e elevava o CLS para 0,12. Transferência total de cerca de 315 KB: cerca de 140 KB de JS gzip (React, Motion e Lenis), 8 KB de CSS e o restante, fontes.
 - **Erros de runtime no console:** nenhum.
+- **SEO (local, após a pré-renderização):** 44 de 44 verificações de interface aprovadas, axe sem violações na página do livro e LCP de 0,24 s no desktop e 0,85 s no mobile lento, com CLS 0. Com e sem JavaScript, cada página tem exatamente um `h1`, nenhum salto de nível de título, `header`/`nav`/`main`/`footer`, todas as imagens com `alt`, nenhuma âncora quebrada e todos os links internos com HTTP 200. Num build de teste com um domínio fictício (não publicado), o `canonical` saiu correto por página, o `sitemap.xml` era XML válido com `/` e `/livro.html` e o JSON-LD era interpretável.
 
 Contrastes calculados (WCAG): texto principal 13,8:1, texto secundário 7,5:1, acento 5,7:1, botão 8,1:1, textos da seção escura 7,6 a 13,2:1 e mensagens de erro 5,6:1.
 
 ## Limitações conhecidas
 
-- **Renderização no cliente:** o HTML inicial é vazio até o JavaScript carregar. O Google indexa páginas renderizadas em JS, mas pré-renderizar (SSG) melhoraria o SEO e o resultado sem JS.
+- **Pré-renderização sem hidratação:** o HTML já vem com o conteúdo, mas o React o substitui (`createRoot`) em vez de hidratá-lo. Sem JavaScript, o texto e os links ficam legíveis, mas as animações e o formulário não funcionam.
 - **Formulário:** não funciona sem `VITE_CONTACT_ENDPOINT` e um provedor configurado. A proteção anti-spam é só um honeypot, e um provedor com captcha ou limite de taxa pode ser necessário.
 - **Leitores de tela:** as verificações de acessibilidade são automáticas. Recomenda-se um teste manual com NVDA/VoiceOver.
-- **Publicação:** não há deploy nem domínio configurados.
+- **Publicação:** não há deploy nem domínio configurados. Sem `SITE_URL`, o build não gera `canonical` nem `sitemap.xml` (veja *SEO e Google Search Console*).
 - **Requisitos legais:** as normas do CFP e as questões jurisdicionais do atendimento internacional precisam ser confirmadas pela/o profissional antes da publicação.

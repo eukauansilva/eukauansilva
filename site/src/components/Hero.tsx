@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { hero, photos, profile } from '../content/site';
 import { Tx } from '../lib/text';
 import { useIntroDone } from '../motion/Intro';
@@ -17,7 +17,8 @@ export function Hero() {
   const ready = useIntroDone();
   // O topo é sempre o início da página: a saída é medida pela própria rolagem (0 → altura da tela).
   const { scrollY } = useScroll();
-  const [vh, setVh] = useState(() => window.innerHeight);
+  // 900 = valor neutro na pré-renderização (sem window); corrigido no primeiro efeito.
+  const [vh, setVh] = useState(() => (typeof window === 'undefined' ? 900 : window.innerHeight));
   useEffect(() => {
     const on = () => setVh(window.innerHeight);
     window.addEventListener('resize', on);
@@ -59,7 +60,9 @@ export function Hero() {
 
         <h1 id="hero-title" className="hero__title">
           {hero.headline.map((text, i) => (
-            <span className="hero__line" key={i}>
+            <Fragment key={i}>
+            {i > 0 && ' '}
+            <span className="hero__line">
               {i === hero.headline.length - 1 ? (
                 <em>
                   <SplitWords text={text} play={ready} delay={0.05 + i * 0.09} stagger={0.05} />
@@ -68,6 +71,7 @@ export function Hero() {
                 <SplitWords text={text} play={ready} delay={0.05 + i * 0.09} stagger={0.05} />
               )}
             </span>
+            </Fragment>
           ))}
         </h1>
 
