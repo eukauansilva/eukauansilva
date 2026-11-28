@@ -1105,3 +1105,171 @@
 .lp-close .buy {
   margin-top: 0.5rem;
 }
+
+/* ==========================================================================
+   BOTÃO DE COMPRA — estilizado, com movimento
+   ========================================================================== */
+.buybtn-wrap {
+  display: grid;
+  justify-items: inherit;
+  gap: 0.6rem;
+}
+
+.buybtn {
+  --bb-bg: var(--accent-strong);
+  --bb-fg: var(--ivory);
+  --bb-fill: var(--ink);
+  --bb-chip: var(--ivory);
+  --bb-chip-fg: var(--accent-strong);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 64px;
+  padding: 0.5rem 0.5rem 0.5rem 1.35rem;
+  border-radius: 999px;
+  background: var(--bb-bg);
+  color: var(--bb-fg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.06rem;
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 14px 30px -14px color-mix(in srgb, var(--bb-bg) 85%, black);
+  transition:
+    box-shadow 300ms var(--ease-out),
+    scale 160ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.buybtn:hover {
+  color: var(--bb-fg);
+}
+
+.buybtn--md {
+  min-height: 48px;
+  font-size: 0.95rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.1rem;
+  gap: 0.6rem;
+}
+
+.buybtn--light {
+  --bb-bg: var(--on-night);
+  --bb-fg: var(--night);
+  --bb-fill: var(--accent-on-night);
+  --bb-chip: var(--night);
+  --bb-chip-fg: var(--on-night);
+}
+
+/* varredura de cor: preenche da esquerda para a direita no hover */
+.buybtn__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bb-fill);
+  clip-path: inset(0 100% 0 0 round 999px);
+  transition: clip-path 480ms var(--ease-out);
+}
+
+.buybtn__icon,
+.buybtn__label,
+.buybtn__arrow {
+  position: relative;
+}
+
+.buybtn__icon {
+  display: grid;
+  place-items: center;
+  opacity: 0.9;
+}
+
+.buybtn__arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: 0.4rem;
+  border-radius: 50%;
+  background: var(--bb-chip);
+  color: var(--bb-chip-fg);
+  overflow: hidden;
+  transition: transform 300ms var(--ease-out);
+}
+
+.buybtn--md .buybtn__arrow {
+  width: 38px;
+  height: 38px;
+}
+
+/* duas setas lado a lado: no hover, a segunda entra e a primeira sai */
+.buybtn__arrow-track {
+  display: flex;
+  width: 200%;
+  transform: translateX(-25%);
+  transition: transform 420ms var(--ease-out);
+}
+
+.buybtn__arrow-track svg {
+  flex: 0 0 50%;
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .buybtn:hover .buybtn__fill {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+  .buybtn:hover .buybtn__arrow {
+    transform: rotate(-8deg) scale(1.04);
+  }
+  .buybtn:hover .buybtn__arrow-track {
+    transform: translateX(25%);
+  }
+  .buybtn:hover {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.12) inset,
+      0 20px 40px -16px color-mix(in srgb, var(--bb-bg) 85%, black);
+  }
+}
+
+.buybtn:active {
+  scale: 0.97;
+}
+
+.buybtn:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 4px;
+}
+
+.buybtn--light:focus-visible {
+  outline-color: var(--on-night);
+}
+
+.buybtn[aria-disabled='true'] {
+  cursor: default;
+}
+
+.buybtn__note {
+  font-size: 0.75rem;
+}
+
+.lp-offer .buybtn__note mark.ph,
+.lp-offer .buybtn__note {
+  color: var(--on-night-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buybtn__fill,
+  .buybtn__arrow,
+  .buybtn__arrow-track {
+    transition: none;
+  }
+}
+
+/* cabeçalho da landing: opaco, para o texto não aparecer por trás ao rolar */
+.site-header.is-solid {
+  background: color-mix(in srgb, var(--ivory) 97%, transparent);
+}

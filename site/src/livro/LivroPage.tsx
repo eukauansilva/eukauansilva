@@ -1,31 +1,27 @@
 import { MotionConfig } from 'motion/react';
 import { ContentNotice } from '../components/ContentNotice';
 import { Footer } from '../components/Footer';
-import { ArrowRight, ArrowUpRight, Check } from '../components/Icons';
+import { ArrowRight, Check } from '../components/Icons';
 import { livro } from '../content/livro';
 import { about, profile } from '../content/site';
 import { Tx, plain } from '../lib/text';
 import { Reveal } from '../motion/Reveal';
 import { SmoothScroll } from '../motion/SmoothScroll';
 import { SplitWords } from '../motion/SplitText';
+import { BuyButton } from './BuyButton';
 import { BoundaryCircles, BreathingCircle, CalmWave, NoiseWave, StepIcon, UntanglingThread } from './Graphics';
 
-/** Botão de compra: só existe com link verificado da Hotmart (nada de botão falso). */
-function Buy({ variant = 'primary', label = 'Quero ler o livro' }: { variant?: 'primary' | 'light'; label?: string }) {
-  if (livro.hotmartUrl) {
-    return (
-      <a className={`button button--${variant} buy__button`} href={livro.hotmartUrl} target="_blank" rel="noopener noreferrer">
-        {label}
-        <ArrowUpRight />
-        <span className="visually-hidden"> (abre a página de compra da Hotmart em nova aba)</span>
-      </a>
-    );
-  }
-  return (
-    <p className="buy__pending">
-      <mark className="ph">Botão de compra — aparece quando o link da Hotmart for informado</mark>
-    </p>
-  );
+/** Botão de compra estilizado (ver BuyButton.tsx). */
+function Buy({
+  variant = 'primary',
+  label = 'Quero ler o livro',
+  onMount = false,
+}: {
+  variant?: 'primary' | 'light';
+  label?: string;
+  onMount?: boolean;
+}) {
+  return <BuyButton variant={variant} label={label} onMount={onMount} />;
 }
 
 function BuyMeta({ guarantee = true }: { guarantee?: boolean }) {
@@ -115,7 +111,7 @@ export function LivroPage() {
                 </h1>
                 <p className="lp-hero__subtitle">{livro.subtitle}</p>
                 <div className="buy">
-                  <Buy />
+                  <Buy onMount />
                   <BuyMeta />
                 </div>
               </div>
@@ -470,7 +466,7 @@ export function LivroPage() {
             <span>
               <Tx>{livro.price}</Tx>
             </span>
-            <Buy label="Comprar" />
+            <BuyButton label="Comprar" size="md" />
           </div>
         )}
       </SmoothScroll>

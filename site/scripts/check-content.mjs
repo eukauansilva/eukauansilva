@@ -27,6 +27,7 @@ if (/links: \[\] as Link\[\]/.test(site)) found.push('src/content/site.ts  about
 if (/social: \[\] as Link\[\]/.test(site)) found.push('src/content/site.ts  contact.social vazio (opcional)');
 
 const livroSrc = readFileSync('src/content/livro.ts', 'utf8');
+if (/hotmartUrl: '',/.test(livroSrc)) found.push('src/content/livro.ts  hotmartUrl vazio — o botão de compra ainda não leva à Hotmart');
 if (/reviewed: false/.test(livroSrc)) found.push('src/content/livro.ts  copy da página do livro ainda não revisada pela autora (reviewed: false)');
 
 if (found.length) {
