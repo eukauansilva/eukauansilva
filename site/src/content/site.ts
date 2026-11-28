@@ -60,7 +60,16 @@ export const about = {
     { label: 'Registro profissional', value: profile.crp },
     { label: 'Abordagem', value: '[[Abordagem teórica]]' },
   ],
-  areas: ['[[Área de atuação 1]]', '[[Área de atuação 2]]', '[[Área de atuação 3]]'],
+  /** Versão curta das áreas (mesmos temas da seção "Áreas de atuação", em `themes`). */
+  areas: [
+    'Narcisismo',
+    'Ansiedade',
+    'Depressão',
+    'Transtorno bipolar',
+    'Borderline',
+    'Burnout',
+    'Estresse pós-traumático',
+  ],
   /** Ex.: { label: 'Currículo Lattes', href: 'http://lattes.cnpq.br/...' } */
   links: [] as Link[],
   availability: [
@@ -139,6 +148,53 @@ export const projects: Project[] = [
   },
 ];
 
+/**
+ * ÁREAS DE ATUAÇÃO (seção própria, depois de "Sobre mim").
+ * Descrições informativas e sem promessa de resultado (Código de Ética do CFP).
+ */
+export const themes = {
+  title: 'Temas que acompanho na terapia',
+  intro:
+    'Estes são os principais temas que trabalho na terapia individual online. Se você se reconhece em algum deles, ou em algo que não está aqui, podemos conversar.',
+  /** Tema em destaque (assunto do livro autoral). */
+  featured: {
+    title: 'Narcisismo',
+    detail: 'O transtorno de personalidade narcisista e os efeitos de conviver com ele',
+    text: 'Para quem convive ou conviveu com uma pessoa narcisista, no amor, na família ou no trabalho, e carrega manipulação, culpa, confusão e autoestima abalada. Também para quem quer entender os próprios traços narcisistas.',
+    link: { label: 'Conhecer o livro sobre o tema', href: 'livro.html' },
+  },
+  items: [
+    {
+      title: 'Ansiedade',
+      detail: 'Generalizada (TAG) e nos relacionamentos',
+      text: 'Preocupação constante, dificuldade de desligar a mente, insegurança e medo de abandono nas relações.',
+    },
+    {
+      title: 'Depressão',
+      text: 'Tristeza persistente, perda de interesse, cansaço e a sensação de que as coisas perderam o sentido.',
+    },
+    {
+      title: 'Transtorno afetivo bipolar',
+      text: 'Oscilações de humor entre fases depressivas e de euforia ou irritabilidade. A terapia caminha junto com o acompanhamento psiquiátrico.',
+    },
+    {
+      title: 'Transtorno de personalidade borderline',
+      text: 'Emoções muito intensas, relações instáveis, impulsividade e medo de ser deixada ou deixado.',
+    },
+    {
+      title: 'Burnout',
+      detail: 'Esgotamento profissional',
+      text: 'Exaustão ligada ao trabalho, distanciamento e a sensação de não dar mais conta.',
+    },
+    {
+      title: 'Estresse pós-traumático',
+      detail: 'TEPT',
+      text: 'Lembranças que voltam sem pedir licença, sobressaltos e evitação depois de uma experiência traumática.',
+    },
+  ] as { title: string; detail?: string; text: string }[],
+  note: 'Esta lista não é um diagnóstico. Em situação de crise, ligue para o CVV (188, 24 horas) ou procure o serviço de emergência mais próximo.',
+};
+
 export const mentorship = {
   name: '[[Nome da mentoria]]',
   intro:
@@ -177,6 +233,7 @@ export const contact = {
 export const nav = [
   { id: 'inicio', label: 'Início' },
   { id: 'sobre', label: 'Sobre mim' },
+  { id: 'atuacao', label: 'Atuação' },
   { id: 'projetos', label: 'Projetos' },
   { id: 'mentoria', label: 'Mentoria' },
   { id: 'contato', label: 'Contato' },

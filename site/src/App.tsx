@@ -8,6 +8,7 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Mentorship } from './components/Mentorship';
 import { Projects } from './components/Projects';
+import { Themes } from './components/Themes';
 import { Shop } from './components/Shop';
 import { hero } from './content/site';
 import { ContactIntentProvider } from './lib/contactIntent';
@@ -30,6 +31,7 @@ export function App() {
         <main id="conteudo" tabIndex={-1}>
           <Hero />
           <About />
+          <Themes />
           <Projects />
           <Mentorship />
           <Contact />
