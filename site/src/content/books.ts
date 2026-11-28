@@ -25,8 +25,6 @@ export type Book = {
   price?: string;
   cover?: { src: string; alt: string };
   stores: Store[];
-  /** Texto exibido enquanto não houver link de compra verificado. */
-  storeHint?: string;
   /** Página dedicada ao livro (landing page). */
   page?: string;
   /** Tom da capa provisória (apenas visual). */
@@ -44,7 +42,6 @@ export const books: Book[] = [
     year: '[[Ano]]',
     /** Venda pela Hotmart: preencha com o link do produto, ex.: [{ label: 'Hotmart', href: 'https://pay.hotmart.com/...' }]. */
     stores: [],
-    storeHint: 'Venda pela Hotmart — [[link a confirmar]]',
     /** Página de venda do livro neste site. */
     page: 'livro.html',
     tone: 'olive',
@@ -83,6 +80,6 @@ export const shop = {
     'O livro que escrevi e leituras que recomendo. O livro autoral é vendido pela Hotmart; os demais, nas lojas indicadas em cada título.',
   disclosure:
     'As indicações de leitura têm caráter informativo e não substituem acompanhamento psicológico.',
-  /** Se houver links de afiliado ou parceria comercial, isso precisa ser informado aqui. */
-  affiliateNote: '[[Informar se algum link de compra é de afiliado ou parceria comercial.]]',
+  // Se algum link de compra for de afiliado ou parceria comercial, isso precisa ser informado na página
+  // (transparência com o consumidor). Hoje não há links de afiliado.
 };

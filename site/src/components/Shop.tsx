@@ -95,9 +95,6 @@ export function Shop() {
 
         <div className="shop__notes">
           <p>{shop.disclosure}</p>
-          <p>
-            <Tx>{shop.affiliateNote}</Tx>
-          </p>
         </div>
       </div>
     </section>
@@ -157,8 +154,8 @@ function BookCard({ book }: { book: Book }) {
               </a>
             ))
           ) : (
-            (__HAS_PLACEHOLDERS__ || book.storeHint) && <p className="muted small">
-              <Tx>{book.storeHint ?? '[[Link de compra a confirmar]]'}</Tx>
+            __HAS_PLACEHOLDERS__ && !book.page && <p className="muted small">
+              <Tx>[[Link de compra a confirmar]]</Tx>
             </p>
           )}
         </div>
