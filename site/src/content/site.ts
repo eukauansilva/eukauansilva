@@ -47,7 +47,7 @@ export const about = {
    * Coloque o arquivo em public/fotos/ e preencha src, ex.: 'fotos/retrato-sobre.webp'.
    * Enquanto `src` estiver vazio, o site mostra um quadro reservado.
    */
-  photo: { src: '', alt: 'Retrato de Tatiane Cori' },
+  photo: { src: 'fotos/tatiane-cori.webp', alt: 'Retrato de Tatiane Cori, com cabelos cacheados e jaqueta jeans' },
   quote: '[[Uma frase curta que sintetize sua forma de trabalhar.]]',
   paragraphs: [
     '[[Parágrafo 1 — trajetória: como chegou à psicologia e o que orienta o seu trabalho.]]',

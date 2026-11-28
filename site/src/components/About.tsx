@@ -126,7 +126,7 @@ function PortraitFrame() {
     <Reveal className="about__portrait">
       <figure className={`portrait${src ? '' : ' portrait--empty'}`}>
         {src ? (
-          <img src={src} alt={plain(alt)} width={900} height={1125} loading="lazy" decoding="async" />
+          <img src={src} alt={plain(alt)} width={800} height={1000} loading="lazy" decoding="async" />
         ) : (
           <div className="portrait__placeholder">
             <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
