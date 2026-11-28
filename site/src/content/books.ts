@@ -25,6 +25,8 @@ export type Book = {
   price?: string;
   cover?: { src: string; alt: string };
   stores: Store[];
+  /** Texto exibido enquanto não houver link de compra verificado. */
+  storeHint?: string;
   /** Tom da capa provisória (apenas visual). */
   tone?: 'sand' | 'olive' | 'clay' | 'ink';
 };
@@ -34,23 +36,14 @@ export const books: Book[] = [
     id: 'autoral-1',
     category: 'authored',
     title: '[[Título do livro]]',
-    author: '[[Nome Sobrenome]]',
-    description: '[[Sinopse curta, em duas ou três frases, aprovada pela editora ou pela autora/autor.]]',
-    publisher: '[[Editora]]',
+    author: 'Tatiane Cori',
+    description: '[[Sinopse curta, em duas ou três frases.]]',
+    publisher: '[[Editora ou publicação independente]]',
     year: '[[Ano]]',
+    /** Venda pela Hotmart: preencha com o link do produto, ex.: [{ label: 'Hotmart', href: 'https://pay.hotmart.com/...' }]. */
     stores: [],
+    storeHint: 'Venda pela Hotmart — [[link a confirmar]]',
     tone: 'olive',
-  },
-  {
-    id: 'autoral-2',
-    category: 'authored',
-    title: '[[Título do segundo livro]]',
-    author: '[[Nome Sobrenome]]',
-    description: '[[Sinopse curta do livro.]]',
-    publisher: '[[Editora]]',
-    year: '[[Ano]]',
-    stores: [],
-    tone: 'clay',
   },
   {
     id: 'recomendado-1',
@@ -83,7 +76,7 @@ export const books: Book[] = [
 
 export const shop = {
   intro:
-    'Livros que escrevi e leituras que recomendo. As compras são feitas diretamente nas lojas indicadas em cada título.',
+    'O livro que escrevi e leituras que recomendo. O livro autoral é vendido pela Hotmart; os demais, nas lojas indicadas em cada título.',
   disclosure:
     'As indicações de leitura têm caráter informativo e não substituem acompanhamento psicológico.',
   /** Se houver links de afiliado ou parceria comercial, isso precisa ser informado aqui. */

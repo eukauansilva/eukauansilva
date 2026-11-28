@@ -12,9 +12,8 @@
 export type Link = { label: string; href: string };
 
 export const profile = {
-  name: '[[Nome Sobrenome]]',
-  /** Ex.: "Psicóloga" ou "Psicólogo" — confirmar a forma preferida. */
-  role: '[[Psicóloga / Psicólogo]]',
+  name: 'Tatiane Cori',
+  role: 'Psicóloga',
   /** Número de inscrição no Conselho Regional de Psicologia, ex.: "CRP 06/123456". */
   crp: '[[CRP 00/00000]]',
   /** Retrato profissional aprovado. Deixe `src` vazio até receber a foto real. */
@@ -34,10 +33,10 @@ export const hero = {
   /** Texto provisório (sem afirmações factuais). Reescrever a partir do posicionamento real. */
   headline: ['Um espaço', 'de escuta para', 'pensar, com calma,', 'o que importa.'],
   intro:
-    'Aqui você conhece minha trajetória, os projetos e a mentoria que conduzo, os livros que escrevi e as leituras que recomendo — e encontra o caminho para entrar em contato, esteja no Brasil ou no exterior.',
+    'Aqui você conhece minha trajetória, a terapia online individual, a mentoria com terapia em grupo, o livro que escrevi e as leituras que recomendo — e encontra o caminho para entrar em contato, esteja no Brasil ou no exterior.',
   facts: [
-    { label: 'Modalidade', value: '[[Online / presencial]]' },
-    { label: 'Local', value: '[[Cidade, UF]]' },
+    { label: 'Modalidade', value: 'Online' },
+    { label: 'Formatos', value: 'Individual e em grupo' },
     { label: 'Idioma', value: 'Português' },
   ],
 };
@@ -48,7 +47,7 @@ export const about = {
    * Coloque o arquivo em public/fotos/ e preencha src, ex.: 'fotos/retrato-sobre.webp'.
    * Enquanto `src` estiver vazio, o site mostra um quadro reservado.
    */
-  photo: { src: '', alt: '[[Retrato de Nome Sobrenome]]' },
+  photo: { src: '', alt: 'Retrato de Tatiane Cori' },
   quote: '[[Uma frase curta que sintetize sua forma de trabalhar.]]',
   paragraphs: [
     '[[Parágrafo 1 — trajetória: como chegou à psicologia e o que orienta o seu trabalho.]]',
@@ -67,7 +66,7 @@ export const about = {
   availability: [
     {
       title: 'No Brasil',
-      text: '[[Descrever a modalidade de atendimento (online e/ou presencial), cidade e forma de agendamento.]]',
+      text: 'Atendimento online: terapia individual e mentoria com terapia em grupo. [[Forma de agendamento a confirmar.]]',
     },
     {
       title: 'Brasileiros no exterior',
@@ -75,6 +74,28 @@ export const about = {
     },
   ],
 };
+
+/** Com o que trabalho — serviços confirmados pela profissional. */
+export const services = [
+  {
+    title: 'Terapia online individual',
+    text: 'Atendimento psicológico individual, online.',
+    href: '#contato',
+    cta: 'Agendar uma conversa',
+  },
+  {
+    title: 'Mentoria online com terapia em grupo',
+    text: '12 sessões ao longo de 3 meses, online e em grupo. Várias formas de pagamento.',
+    href: '#mentoria',
+    cta: 'Conhecer a mentoria',
+  },
+  {
+    title: 'Livro autoral',
+    text: 'À venda pela Hotmart.',
+    href: '#loja',
+    cta: 'Ver o livro',
+  },
+];
 
 export type Project = {
   title: string;
@@ -89,14 +110,14 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: '[[Título do projeto]]',
-    kind: '[[Projeto social / pesquisa / publicação]]',
-    year: '[[Ano]]',
-    status: '[[Em andamento]]',
+    title: 'Canal no YouTube — Tarot Terapêutico',
+    kind: 'Canal no YouTube',
+    year: '[[Ano de início]]',
+    status: 'Em crescimento',
     description:
-      '[[Descrição em duas ou três frases: objetivo do projeto, contexto e público envolvido.]]',
+      'Canal voltado ao Tarot Terapêutico. É um trabalho independente da atuação como psicóloga e não constitui atendimento psicológico.',
+    /** Link do canal (ex.: https://www.youtube.com/@...). Vazio = sem link. */
     href: '',
-    image: { src: 'fotos/projeto-roda.webp', alt: 'Vista de cima de uma roda de assentos vazios ao redor de uma planta' },
   },
   {
     title: '[[Título da iniciativa educativa]]',
@@ -121,18 +142,18 @@ export const projects: Project[] = [
 export const mentorship = {
   name: '[[Nome da mentoria]]',
   intro:
-    '[[Em duas ou três frases: o que é a mentoria, a quem se destina e qual necessidade ela ajuda a trabalhar.]]',
-  /** Mantém clara a diferença entre mentoria e psicoterapia. Confirmar o caráter da atividade. */
+    'Mentoria online com terapia em grupo: 12 sessões ao longo de 3 meses. [[Em uma ou duas frases: a quem se destina e o que ela ajuda a trabalhar.]]',
+  /** Nota sobre o formato. Confirmar a redação com a profissional. */
   disclaimer:
-    'A mentoria é uma atividade de [[caráter educativo / desenvolvimento profissional]] e não equivale nem substitui o atendimento psicoterapêutico.',
+    'Os encontros são online e em grupo, conduzidos pela psicóloga Tatiane Cori. [[Confirmar se há atendimento individual complementar.]]',
   items: [
     { title: 'Para quem é', text: '[[Público da mentoria — ex.: estudantes, profissionais em início de carreira.]]' },
     { title: 'Objetivo', text: '[[O que a pessoa desenvolve ao longo da mentoria.]]' },
     { title: 'Temas', text: '[[Principais temas trabalhados.]]' },
-    { title: 'Formato', text: '[[Individual ou em grupo; online ou presencial.]]' },
-    { title: 'Duração e frequência', text: '[[Ex.: número de encontros e periodicidade.]]' },
+    { title: 'Formato', text: 'Online, com terapia em grupo.' },
+    { title: 'Duração e frequência', text: '12 sessões ao longo de 3 meses. [[Periodicidade — ex.: semanal.]]' },
     { title: 'Requisitos', text: '[[Pré-requisitos ou critérios de participação, se houver.]]' },
-    { title: 'Investimento e inscrição', text: '[[Valor e forma de inscrição — ou “informações enviadas mediante contato”.]]' },
+    { title: 'Investimento e inscrição', text: 'Várias formas de pagamento. [[Detalhar: valor, Pix, cartão, parcelamento — ou “informações enviadas mediante contato”.]]' },
   ],
 };
 

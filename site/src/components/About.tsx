@@ -1,4 +1,4 @@
-import { about } from '../content/site';
+import { about, services } from '../content/site';
 import { Tx, hasPlaceholder, plain } from '../lib/text';
 import { Reveal } from '../motion/Reveal';
 import { ScrollFill } from '../motion/SplitText';
@@ -32,6 +32,29 @@ export function About() {
               </p>
             ))}
           </div>
+
+          <section className="services" aria-labelledby="servicos-title">
+            <h3 id="servicos-title" className="services__title">
+              Com o que trabalho
+            </h3>
+            <ol className="services__list">
+              {services.map((sv, i) => (
+                <li key={sv.title} className="services__item">
+                  <span className="services__num" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h4>{sv.title}</h4>
+                    <p>{sv.text}</p>
+                  </div>
+                  <a className="text-link services__link" href={sv.href}>
+                    {sv.cta}
+                    <ArrowUpRight size={15} />
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </section>
 
           <dl className="credentials">
             {about.credentials.map((c) => (

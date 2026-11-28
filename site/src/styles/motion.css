@@ -371,3 +371,29 @@
     display: block;
   }
 }
+
+/* Estante: com um único livro autoral, ele ganha mais espaço */
+.shelf--authored:has(> .shelf__item:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 40rem;
+}
+
+/* ----- Imagens dos projetos ----- */
+.project-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* quadro reservado quando o projeto ainda não tem imagem */
+.project-art--empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--ph-line);
+  background: var(--paper-deep);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}

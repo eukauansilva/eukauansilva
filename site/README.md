@@ -49,6 +49,16 @@ Regras para o conteúdo:
 - Na loja, só há botão de compra quando o livro tem `stores` preenchido, e só há preço quando `price` é informado. Não existe carrinho nem checkout simulado.
 - Não publique depoimentos, resultados ou promessas. O código de ética profissional e as normas de publicidade do CFP restringem esse tipo de conteúdo.
 
+### Informações já confirmadas (Tatiane Cori)
+
+- **Nome:** Tatiane Cori, psicóloga.
+- **Terapia online individual.**
+- **Mentoria online com terapia em grupo:** 12 sessões ao longo de 3 meses, com várias formas de pagamento.
+- **Livro autoral** vendido pela Hotmart.
+- **Canal no YouTube de Tarot Terapêutico** (em crescimento), apresentado em Projetos como trabalho **separado** da atuação como psicóloga.
+
+> **Atenção, ética profissional:** o Código de Ética Profissional do Psicólogo veda vincular o título de psicóloga a serviços cujas técnicas não sejam reconhecidas pela Psicologia. O Tarot não é uma técnica psicológica. Por isso, o site mostra o canal separado dos serviços, com o aviso "é um trabalho independente da atuação como psicóloga e não constitui atendimento psicológico". Recomenda-se que a profissional confirme com o CRP de sua região se e como o canal pode aparecer no mesmo site.
+
 ### Informações que a/o profissional precisa fornecer
 
 1. Nome, forma de tratamento (psicóloga/psicólogo), número do CRP e região.

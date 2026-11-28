@@ -236,6 +236,62 @@
   }
 }
 
+/* ----- Com o que trabalho ----- */
+.services {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+}
+
+.services__title {
+  font-size: var(--step-2);
+  margin-bottom: 1.25rem;
+}
+
+.services__list {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.services__item {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.services__num {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--accent);
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+.services__item h4 {
+  font-size: var(--step-1);
+  margin-bottom: 0.25rem;
+}
+
+.services__item p {
+  color: var(--ink-2);
+}
+
+.services__link {
+  grid-column: 2;
+  justify-self: start;
+  min-height: 44px;
+}
+
+@media (min-width: 640px) {
+  .services__item {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+  .services__link {
+    grid-column: auto;
+  }
+}
+
 /* ----- Quadro do retrato (Sobre mim) ----- */
 .about__portrait {
   margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);

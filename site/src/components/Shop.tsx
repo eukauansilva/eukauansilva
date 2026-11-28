@@ -10,7 +10,7 @@ import { ArrowUpRight } from './Icons';
 import { SectionHeading } from './SectionHeading';
 
 const tabs = [
-  { id: 'authored', label: 'Livros autorais', hint: 'Escritos por mim' },
+  { id: 'authored', label: 'Livro autoral', hint: 'Escrito por mim' },
   { id: 'recommended', label: 'Recomendados', hint: 'De outras autoras e autores' },
 ] as const;
 
@@ -151,8 +151,8 @@ function BookCard({ book }: { book: Book }) {
               </a>
             ))
           ) : (
-            __HAS_PLACEHOLDERS__ && <p className="muted small">
-              <Tx>[[Link de compra a confirmar]]</Tx>
+            (__HAS_PLACEHOLDERS__ || book.storeHint) && <p className="muted small">
+              <Tx>{book.storeHint ?? '[[Link de compra a confirmar]]'}</Tx>
             </p>
           )}
         </div>

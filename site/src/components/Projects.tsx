@@ -210,6 +210,13 @@ function ProjectLink({ href, title, compact }: { href: string; title: string; co
 /** Imagem do projeto (as atuais são fotos ilustrativas geradas). */
 function ProjectArt({ i }: { i: number }) {
   const img = projects[i]?.image;
-  if (!img) return <div className="project-art--empty" />;
+  if (!img)
+    return (
+      <div className="project-art--empty">
+        <span>
+          <mark className="ph">Imagem do projeto a enviar</mark>
+        </span>
+      </div>
+    );
   return <img className="project-photo" src={img.src} alt={img.alt} width={1200} height={900} loading="lazy" decoding="async" />;
 }
