@@ -8,6 +8,7 @@ import { Tx, plain } from '../lib/text';
 import { Reveal } from '../motion/Reveal';
 import { SmoothScroll } from '../motion/SmoothScroll';
 import { SplitWords } from '../motion/SplitText';
+import { BoundaryCircles, BreathingCircle, CalmWave, NoiseWave, StepIcon, UntanglingThread } from './Graphics';
 
 /** Botão de compra: só existe com link verificado da Hotmart (nada de botão falso). */
 function Buy({ variant = 'primary', label = 'Quero ler o livro' }: { variant?: 'primary' | 'light'; label?: string }) {
@@ -98,19 +99,17 @@ export function LivroPage() {
         </header>
 
         <main id="conteudo" tabIndex={-1} className="lp">
-          {/* ---------- Topo ---------- */}
+          {/* ---------- 1. Topo: promessa ---------- */}
           <section className="lp-hero" aria-labelledby="lp-title">
             <div className="container lp-hero__grid">
               <div className="lp-hero__copy">
-                <p className="lp-kicker">Livro de Tatiane Cori, psicóloga</p>
+                <p className="lp-kicker">
+                  <Tx>{livro.title}</Tx> · de Tatiane Cori, psicóloga
+                </p>
                 <h1 id="lp-title" className="lp-hero__title">
-                  <Tx>{livro.title}</Tx>
+                  <SplitWords text={livro.headline} onView={false} stagger={0.045} />
                 </h1>
                 <p className="lp-hero__subtitle">{livro.subtitle}</p>
-                <p className="lp-hero__support">
-                  Escrito por uma psicóloga, em linguagem acessível — sem rótulos sensacionalistas e sem promessas
-                  milagrosas.
-                </p>
                 <div className="buy">
                   <Buy />
                   <BuyMeta />
@@ -120,28 +119,110 @@ export function LivroPage() {
                 <Book3D />
               </div>
             </div>
+            {/* Fio que se desembaraça: atravessa a base do topo, de confuso a calmo. */}
+            <UntanglingThread className="lp-hero__thread" />
           </section>
 
-          {/* ---------- Identificação ---------- */}
-          <section className="lp-section lp-pains" aria-labelledby="lp-pains-title">
-            <div className="container lp-narrow">
-              <h2 id="lp-pains-title" className="lp-h2">
-                <SplitWords text="Talvez você reconheça alguma destas situações" stagger={0.04} />
+          {/* ---------- 2. Pensamentos de quem está decidindo ---------- */}
+          <section className="lp-section lp-thoughts" aria-labelledby="lp-thoughts-title">
+            <div className="container">
+              <h2 id="lp-thoughts-title" className="lp-h2 lp-h2--center lp-h2--wide">
+                Você não precisa de mais um vídeo dizendo que <em>“todo mundo é narcisista”</em>.
               </h2>
-              <Reveal as="ul" className="lp-pains__list">
-                {livro.pains.map((p) => (
-                  <li key={p}>{p}</li>
+              <p className="lp-lead lp-lead--center">
+                Precisa de informação séria para entender o que aconteceu com você.
+              </p>
+              <Reveal as="ul" className="lp-thoughts__grid">
+                {livro.thoughts.map((t) => (
+                  <li key={t.quote} className="lp-thought">
+                    <p className="lp-thought__quote">{t.quote}</p>
+                    <p>{t.text}</p>
+                  </li>
                 ))}
               </Reveal>
-              <p className="lp-pains__note">{livro.painsNote}</p>
             </div>
           </section>
 
-          {/* ---------- O que o livro oferece ---------- */}
+          {/* ---------- 3. Identificação + limites ---------- */}
+          <section className="lp-section lp-pains" aria-labelledby="lp-pains-title">
+            <div className="container lp-pains__grid">
+              <div>
+                <h2 id="lp-pains-title" className="lp-h2">
+                  Talvez você reconheça alguma destas situações
+                </h2>
+                <ul className="lp-pains__list">
+                  {livro.pains.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <p className="lp-pains__note">{livro.painsNote}</p>
+              </div>
+              <figure className="lp-pains__figure">
+                <BoundaryCircles />
+                <figcaption>Entender o que é seu — e o que é do outro.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          {/* ---------- 4. O caminho em 3 passos ---------- */}
+          <section className="lp-section lp-steps" aria-labelledby="lp-steps-title">
+            <div className="container">
+              <h2 id="lp-steps-title" className="lp-h2 lp-h2--center">
+                O caminho que o livro propõe
+              </h2>
+              <ol className="lp-steps__grid">
+                {livro.steps.map((st, i) => (
+                  <li key={st.title} className="lp-step">
+                    <StepIcon index={i} />
+                    <p className="lp-step__num">Passo {i + 1}</p>
+                    <h3>{st.title}</h3>
+                    <p>{st.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+
+          {/* ---------- 5. Comparação ---------- */}
+          <section className="lp-section lp-compare" aria-labelledby="lp-compare-title">
+            <div className="container">
+              <h2 id="lp-compare-title" className="lp-h2 lp-h2--center lp-h2--wide">
+                Informação solta confunde. <em>Informação organizada acolhe.</em>
+              </h2>
+              <div className="lp-compare__grid">
+                <div className="lp-compare__col lp-compare__col--without">
+                  <NoiseWave />
+                  <h3>Informação solta na internet</h3>
+                  <ul>
+                    {livro.compare.without.map((t) => (
+                      <li key={t}>
+                        <span aria-hidden="true">×</span>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="lp-compare__col lp-compare__col--with">
+                  <CalmWave />
+                  <h3>Neste livro</h3>
+                  <ul>
+                    {livro.compare.with.map((t) => (
+                      <li key={t}>
+                        <Check size={18} />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ---------- 6. O que você leva ---------- */}
           <section className="lp-section lp-benefits" aria-labelledby="lp-benefits-title">
             <div className="container">
               <h2 id="lp-benefits-title" className="lp-h2 lp-h2--center">
-                O que este livro oferece
+                O que você leva deste livro
               </h2>
               <Reveal as="ol" className="lp-benefits__grid">
                 {livro.benefits.map((b, i) => (
@@ -157,12 +238,12 @@ export function LivroPage() {
             </div>
           </section>
 
-          {/* ---------- Sumário e detalhes ---------- */}
+          {/* ---------- 7. O que você recebe ---------- */}
           <section className="lp-section lp-inside" aria-labelledby="lp-inside-title">
             <div className="container lp-inside__grid">
               <div>
                 <h2 id="lp-inside-title" className="lp-h2">
-                  O que você vai encontrar
+                  O que você recebe
                 </h2>
                 <dl className="lp-details">
                   <div>
@@ -177,20 +258,27 @@ export function LivroPage() {
                       <Tx>{livro.pages}</Tx>
                     </dd>
                   </div>
+                  <div>
+                    <dt>Compra</dt>
+                    <dd>Pela Hotmart, com garantia de 7 dias</dd>
+                  </div>
                 </dl>
               </div>
-              <ol className="lp-chapters">
-                {livro.chapters.map((c, i) => (
-                  <li key={i}>
-                    <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                    <Tx>{c}</Tx>
-                  </li>
-                ))}
-              </ol>
+              <div>
+                <p className="lp-kicker lp-chapters__kicker">Sumário</p>
+                <ol className="lp-chapters">
+                  {livro.chapters.map((c, i) => (
+                    <li key={i}>
+                      <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                      <Tx>{c}</Tx>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </section>
 
-          {/* ---------- Para quem é ---------- */}
+          {/* ---------- 8. Para quem é ---------- */}
           <section className="lp-section lp-fit" aria-labelledby="lp-fit-title">
             <div className="container">
               <h2 id="lp-fit-title" className="lp-h2 lp-h2--center">
@@ -225,7 +313,7 @@ export function LivroPage() {
             </div>
           </section>
 
-          {/* ---------- Autora ---------- */}
+          {/* ---------- 9. A autora ---------- */}
           <section className="lp-section lp-author" aria-labelledby="lp-author-title">
             <div className="container lp-author__grid">
               {about.photo.src && (
@@ -234,7 +322,7 @@ export function LivroPage() {
                 </figure>
               )}
               <div>
-                <p className="lp-kicker">Sobre a autora</p>
+                <p className="lp-kicker">Quem escreveu</p>
                 <h2 id="lp-author-title" className="lp-h2">
                   <Tx>{profile.name}</Tx>
                 </h2>
@@ -252,16 +340,72 @@ export function LivroPage() {
             </div>
           </section>
 
-          {/* ---------- Perguntas frequentes (objeções) ---------- */}
+          {/* ---------- 10. Oferta + garantia ---------- */}
+          <section className="lp-offer" aria-labelledby="lp-offer-title">
+            <div className="container lp-offer__grid">
+              <div className="lp-offer__card">
+                <p className="lp-kicker">O livro</p>
+                <h2 id="lp-offer-title" className="lp-offer__title">
+                  <Tx>{livro.title}</Tx>
+                </h2>
+                <ul className="lp-offer__list">
+                  <li>
+                    <Check size={18} /> Livro completo — <Tx>{livro.format}</Tx>
+                  </li>
+                  <li>
+                    <Check size={18} /> Escrito por psicóloga com registro no CRP
+                  </li>
+                  <li>
+                    <Check size={18} /> Garantia de 7 dias pela Hotmart
+                  </li>
+                </ul>
+                <p className="lp-offer__price">
+                  <Tx>{livro.price}</Tx>
+                </p>
+                <p className="lp-offer__installments">
+                  <Tx>{livro.installments}</Tx>
+                </p>
+                <div className="buy buy--center">
+                  <Buy variant="light" />
+                </div>
+                <p className="lp-offer__payments">
+                  <Tx>{livro.payments}</Tx>
+                </p>
+              </div>
+              <div className="lp-guarantee">
+                <span className="lp-guarantee__seal" aria-hidden="true">
+                  7<small>dias</small>
+                </span>
+                <div>
+                  <h3>Garantia de 7 dias</h3>
+                  <p>
+                    Se o livro não fizer sentido para você, peça o reembolso pela Hotmart dentro do prazo — sem precisar
+                    justificar. É o seu direito de arrependimento em compras pela internet (Código de Defesa do
+                    Consumidor, art. 49).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ---------- 11. Perguntas frequentes ---------- */}
           <section className="lp-section lp-faq" aria-labelledby="lp-faq-title">
-            <div className="container lp-narrow">
-              <h2 id="lp-faq-title" className="lp-h2">
-                Perguntas frequentes
-              </h2>
+            <div className="container lp-faq__grid">
+              <div>
+                <p className="lp-kicker">Perguntas frequentes</p>
+                <h2 id="lp-faq-title" className="lp-h2">
+                  Ainda tem alguma dúvida?
+                </h2>
+              </div>
               <div className="lp-faq__list">
-                {livro.faq.map((f) => (
+                {livro.faq.map((f, i) => (
                   <details key={f.q} className="lp-faq__item">
-                    <summary>{f.q}</summary>
+                    <summary>
+                      <span className="lp-faq__num" aria-hidden="true">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
+                      {f.q}
+                    </summary>
                     <p>
                       <Tx>{f.a}</Tx>
                     </p>
@@ -271,25 +415,19 @@ export function LivroPage() {
             </div>
           </section>
 
-          {/* ---------- Garantia + chamada final ---------- */}
-          <section className="lp-final" aria-labelledby="lp-final-title">
-            <div className="container lp-final__inner">
-              <div className="lp-guarantee">
-                <span className="lp-guarantee__seal" aria-hidden="true">
-                  7<small>dias</small>
-                </span>
-                <p>
-                  <strong>Garantia de 7 dias.</strong> Se o livro não fizer sentido para você, peça o reembolso pela
-                  Hotmart dentro do prazo — sem precisar justificar.
-                </p>
-              </div>
-              <h2 id="lp-final-title" className="lp-final__title">
-                Comece por entender.
-                <br />
-                <em>O resto vem com o tempo.</em>
+          {/* ---------- 12. Fechamento acolhedor ---------- */}
+          <section className="lp-close" aria-labelledby="lp-close-title">
+            <div className="container lp-close__inner">
+              <BreathingCircle />
+              <h2 id="lp-close-title" className="lp-close__title">
+                Você pode fechar esta página agora — <em>e tudo bem.</em>
               </h2>
+              <p className="lp-lead lp-lead--center">
+                Cada pessoa tem o seu tempo. Se em algum momento você quiser entender melhor o que viveu, este livro vai
+                estar aqui.
+              </p>
               <div className="buy buy--center">
-                <Buy variant="light" />
+                <Buy />
                 <BuyMeta />
               </div>
             </div>

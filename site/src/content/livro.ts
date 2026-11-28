@@ -16,6 +16,8 @@ export const livro = {
   reviewed: false,
 
   title: '[[Título do livro]]',
+  /** Promessa principal (H1). */
+  headline: 'Entenda o que você viveu — e volte a confiar no que você sente.',
   subtitle:
     'Um guia para entender o transtorno de personalidade narcisista, reconhecer seus efeitos nas relações e recuperar a clareza sobre o que você sente.',
   /** Link do produto na Hotmart (ex.: https://pay.hotmart.com/...). Vazio = sem botão de compra. */
@@ -25,6 +27,49 @@ export const livro = {
   format: '[[Formato — e-book, livro físico]]',
   pages: '[[Nº de páginas]]',
   cover: { src: '', alt: 'Capa do livro' },
+
+  /** Pensamentos comuns de quem está decidindo (cartões de citação). */
+  thoughts: [
+    {
+      quote: 'Será que sou eu que estou exagerando?',
+      text: 'Depois de ouvir tantas vezes que é “sensível demais”, fica difícil confiar na própria percepção.',
+    },
+    {
+      quote: 'Já li de tudo e continuo sem entender.',
+      text: 'Vídeos curtos e listas soltas explicam pouco e, às vezes, confundem mais.',
+    },
+    {
+      quote: 'Tenho vergonha de admitir o que vivi.',
+      text: 'Muita gente sente isso — e se cala por medo de ser julgada.',
+    },
+  ],
+
+  /** Caminho em 3 passos proposto pelo livro (validar com a estrutura real). */
+  steps: [
+    { title: 'Entender', text: 'O que é o transtorno de personalidade narcisista, com base técnica e sem rótulos.' },
+    { title: 'Nomear', text: 'Reconhecer os padrões de relação que confundem e o efeito que eles têm em você.' },
+    { title: 'Reconstruir', text: 'Voltar a confiar no que você sente e pensar em limites possíveis, no seu ritmo.' },
+  ],
+
+  /** Comparação: informação solta × o livro. */
+  compare: {
+    without: [
+      'Rótulos usados como ofensa',
+      'Listas para “identificar” narcisistas',
+      'Conteúdo que alimenta medo ou raiva',
+      'Pouca ou nenhuma base técnica',
+    ],
+    with: [
+      'Explicação técnica em linguagem simples',
+      'Foco no que você pode compreender e cuidar',
+      'Sem sensacionalismo nem promessas milagrosas',
+      'Escrito por uma psicóloga com registro no CRP',
+    ],
+  },
+
+  /** Oferta: só valores verificados. */
+  installments: '[[ou 00x de R$ 0,00 no cartão]]',
+  payments: 'Cartão de crédito e PIX, pela Hotmart. [[Confirmar opções e parcelamento.]]',
 
   pains: [
     'Você sai das conversas sentindo que a culpa é sempre sua — mesmo quando não entende bem por quê.',

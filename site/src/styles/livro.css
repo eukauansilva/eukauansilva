@@ -40,7 +40,7 @@
 
 /* ----- Topo ----- */
 .lp-hero {
-  padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(4rem, 3rem + 4vw, 7rem);
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(7rem, 5rem + 8vw, 11rem);
   background:
     radial-gradient(ellipse 60% 70% at 78% 45%, color-mix(in srgb, var(--sand) 60%, transparent), transparent 70%),
     var(--ivory);
@@ -486,76 +486,6 @@
   max-width: 44rem;
 }
 
-/* ----- Garantia e chamada final ----- */
-.lp-final {
-  background: var(--night);
-  color: var(--on-night);
-  padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
-}
-
-.lp-final mark.ph {
-  background: rgba(225, 170, 100, 0.16);
-  border-bottom-color: #d9a066;
-  color: var(--on-night);
-}
-
-.lp-final__inner {
-  display: grid;
-  justify-items: center;
-  text-align: center;
-  gap: 2.5rem;
-}
-
-.lp-guarantee {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  max-width: 36rem;
-  text-align: left;
-  color: var(--on-night-2);
-}
-
-.lp-guarantee strong {
-  color: var(--on-night);
-}
-
-.lp-guarantee__seal {
-  flex: none;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  border: 1px solid var(--accent-on-night);
-  font-family: var(--font-display);
-  font-size: 2rem;
-  line-height: 0.9;
-  color: var(--accent-on-night);
-}
-
-.lp-guarantee__seal small {
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.lp-final__title {
-  font-size: clamp(2.2rem, 1.2rem + 4vw, 5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.lp-final__title em {
-  color: var(--accent-on-night);
-}
-
-.lp-final .buy__meta {
-  color: var(--on-night-2);
-  justify-content: center;
-}
-
 /* ----- Segurança ----- */
 .lp-safety {
   display: grid;
@@ -586,5 +516,564 @@
 @media (min-width: 900px) {
   .lp-sticky {
     display: none;
+  }
+}
+
+/* ==========================================================================
+   SEÇÕES REFORMULADAS + MOTION GRAPHICS
+   ========================================================================== */
+.lp-h2 em,
+.lp-close__title em {
+  font-style: italic;
+  color: var(--accent-strong);
+}
+
+.lp-h2--wide {
+  max-width: 24ch;
+}
+
+.lp-lead {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 38rem;
+}
+
+.lp-lead--center {
+  text-align: center;
+  margin: -1rem auto clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+/* ----- Topo: fio que se desembaraça atrás do livro ----- */
+.lp-hero__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.thread {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.lp-hero {
+  position: relative;
+}
+
+.lp-hero__thread {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(0.5rem, 2vw, 1.5rem);
+  width: 100%;
+  height: clamp(70px, 9vw, 130px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lp-hero__grid {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-hero__visual .book3d {
+  position: relative;
+  z-index: 1;
+}
+
+/* ----- Pensamentos (cartões de citação) ----- */
+.lp-thoughts {
+  background: var(--ivory);
+}
+
+.lp-thoughts__grid {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.lp-thought {
+  position: relative;
+  padding: 2rem 1.75rem 1.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lp-thought::before {
+  content: '“';
+  position: absolute;
+  top: -0.35rem;
+  left: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.5;
+}
+
+.lp-thought__quote {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100;
+  font-size: var(--step-1);
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.lp-thought p:last-child {
+  color: var(--ink-2);
+}
+
+@media (min-width: 820px) {
+  .lp-thoughts__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ----- Identificação + limites ----- */
+.lp-pains__grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.lp-pains__figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-1);
+  color: var(--ink-2);
+}
+
+.boundary {
+  width: min(100%, 480px);
+}
+
+.boundary svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.boundary__you {
+  fill: color-mix(in srgb, var(--accent) 20%, transparent);
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.boundary__other {
+  fill: color-mix(in srgb, var(--sand) 55%, transparent);
+  stroke: var(--taupe);
+  stroke-width: 1.2;
+}
+
+.boundary__overlap {
+  fill: var(--ink);
+}
+
+.boundary__label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  fill: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .lp-pains__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 1rem + 4vw, 6rem);
+  }
+}
+
+/* ----- Caminho em 3 passos ----- */
+.lp-steps {
+  background: var(--ivory);
+}
+
+.lp-steps__grid {
+  list-style: none;
+  display: grid;
+  gap: 1.5rem;
+  counter-reset: none;
+}
+
+.lp-step {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding: 2rem 1.75rem;
+  border-top: 1px solid var(--ink);
+}
+
+.step-icon {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 0.5rem;
+}
+
+.step-icon svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lp-step__num {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lp-step h3 {
+  font-size: var(--step-2);
+}
+
+.lp-step p:last-child {
+  color: var(--ink-2);
+}
+
+@media (min-width: 820px) {
+  .lp-steps__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+/* ----- Comparação ----- */
+.lp-compare {
+  background: var(--paper);
+}
+
+.lp-compare__grid {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 62rem;
+  margin-inline: auto;
+}
+
+.lp-compare__col {
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.lp-compare__col h3 {
+  font-size: var(--step-1);
+}
+
+.lp-compare__col ul {
+  list-style: none;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.lp-compare__col li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.lp-compare__col--without {
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.lp-compare__col--without li span {
+  flex: none;
+  width: 18px;
+  text-align: center;
+  color: #9b3b2a;
+}
+
+.lp-compare__col--with {
+  background: var(--night);
+  color: var(--on-night);
+}
+
+.lp-compare__col--with svg:not(.wave) {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--accent-on-night);
+}
+
+.wave {
+  width: 160px;
+  height: 30px;
+}
+
+.lp-compare__col--without .wave {
+  color: var(--taupe);
+}
+
+.lp-compare__col--with .wave {
+  color: var(--accent-on-night);
+}
+
+@media (min-width: 820px) {
+  .lp-compare__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ----- Oferta ----- */
+.lp-offer {
+  background: var(--night);
+  color: var(--on-night);
+  padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
+}
+
+.lp-offer mark.ph {
+  background: rgba(225, 170, 100, 0.16);
+  border-bottom-color: #d9a066;
+  color: var(--on-night);
+}
+
+.lp-offer .lp-kicker {
+  color: var(--on-night-2);
+}
+
+.lp-offer__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.lp-offer__card {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding: clamp(2rem, 1.5rem + 2vw, 3rem);
+  border: 1px solid var(--night-line);
+  border-radius: 20px;
+  background: var(--night-2);
+}
+
+.lp-offer__title {
+  font-size: var(--step-3);
+}
+
+.lp-offer__list {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.5rem 0;
+  text-align: left;
+}
+
+.lp-offer__list li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  color: var(--on-night-2);
+}
+
+.lp-offer__list svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--accent-on-night);
+}
+
+.lp-offer__price {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.6rem + 3vw, 4rem);
+  line-height: 1;
+  margin-top: 0.5rem;
+}
+
+.lp-offer__installments,
+.lp-offer__payments {
+  font-size: var(--step--1);
+  color: var(--on-night-2);
+}
+
+.lp-offer .lp-guarantee {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  color: var(--on-night-2);
+}
+
+.lp-guarantee h3 {
+  color: var(--on-night);
+  font-size: var(--step-2);
+  margin-bottom: 0.4rem;
+}
+
+.lp-guarantee__seal {
+  flex: none;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-on-night);
+  box-shadow: inset 0 0 0 6px var(--night), inset 0 0 0 7px color-mix(in srgb, var(--accent-on-night) 40%, transparent);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  line-height: 0.9;
+  color: var(--accent-on-night);
+}
+
+.lp-guarantee__seal small {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 900px) {
+  .lp-offer__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+  }
+}
+
+/* ----- Perguntas frequentes (numeradas) ----- */
+.lp-faq__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.lp-faq__num {
+  flex: none;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-top: 0.35rem;
+  margin-right: -0.5rem;
+}
+
+.lp-faq__item summary {
+  justify-content: flex-start;
+}
+
+.lp-faq__item summary::after {
+  margin-left: auto;
+}
+
+@media (min-width: 900px) {
+  .lp-faq__grid {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(2rem, 1rem + 4vw, 6rem);
+  }
+  .lp-faq__grid > div:first-child {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    align-self: start;
+  }
+}
+
+/* ----- Fechamento acolhedor com respiração ----- */
+.lp-close {
+  background: var(--sage-paper);
+  padding-block: clamp(5rem, 3.5rem + 5vw, 9rem);
+}
+
+.lp-close__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.lp-close__title {
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+}
+
+.breath {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+}
+
+.breath__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: breathe 8s var(--ease-in-out) infinite;
+}
+
+.breath__ring--1 {
+  inset: 30%;
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.breath__ring--2 {
+  inset: 15%;
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  animation-delay: 0.15s;
+}
+
+.breath__ring--3 {
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  animation-delay: 0.3s;
+}
+
+.breath__label {
+  position: relative;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  grid-area: 1 / 1;
+  animation: breathe-label 8s linear infinite;
+}
+
+.breath__label--out {
+  animation-delay: -4s;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.72);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+/* "inspire" visível na 1ª metade do ciclo, "expire" na 2ª */
+@keyframes breathe-label {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath__ring,
+  .breath__label {
+    animation: none !important;
+  }
+  .breath__label--out {
+    opacity: 0;
   }
 }
