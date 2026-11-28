@@ -420,14 +420,25 @@ export function LivroPage() {
             <div className="container lp-close__inner">
               <BreathingCircle />
               <h2 id="lp-close-title" className="lp-close__title">
-                Você pode fechar esta página agora — <em>e tudo bem.</em>
+                Entender o que você viveu <em>começa por uma página.</em>
               </h2>
               <p className="lp-lead lp-lead--center">
-                Cada pessoa tem o seu tempo. Se em algum momento você quiser entender melhor o que viveu, este livro vai
-                estar aqui.
+                Você não precisa ter todas as respostas hoje. Basta dar o primeiro passo — no seu ritmo, com a orientação de
+                uma psicóloga e 7 dias de garantia para decidir, com calma, se este livro é para você.
               </p>
+              <ul className="lp-close__assurances">
+                <li>
+                  <Check size={16} /> Leitura no seu tempo
+                </li>
+                <li>
+                  <Check size={16} /> Escrito por psicóloga
+                </li>
+                <li>
+                  <Check size={16} /> 7 dias de garantia
+                </li>
+              </ul>
               <div className="buy buy--center">
-                <Buy />
+                <Buy label="Quero começar a entender" />
                 <BuyMeta />
               </div>
             </div>

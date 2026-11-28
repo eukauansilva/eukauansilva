@@ -1077,3 +1077,31 @@
     opacity: 0;
   }
 }
+
+.lp-close .lp-lead--center {
+  margin-bottom: 0;
+}
+
+.lp-close__assurances {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.lp-close__assurances li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.lp-close__assurances svg {
+  color: var(--accent-strong);
+}
+
+.lp-close .buy {
+  margin-top: 0.5rem;
+}
