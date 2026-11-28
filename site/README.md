@@ -101,7 +101,7 @@ O que foi adaptado em relação à referência:
 - O hover só é aplicado em dispositivos com mouse, para que estados de hover não fiquem presos em telas de toque.
 
 **Direção de arte "revista de papel"** (refino com base na skill `emil-design-eng`):
-- **Topo de capa:** título gigante em 4 linhas, com recuos editoriais. No desktop é uma cena fixada: a foto começa como coluna em arco e se expande até a tela inteira (momento de assinatura nº 1). Usa só `transform` e `clip-path`.
+- **Topo:** a foto cobre a seção inteira, com um véu claro para a leitura, e o texto fica centralizado. Ao rolar, o texto sobe e desaparece e a foto esmaece junto (sem zoom), enquanto a seção seguinte sobe por cima. Usa só `opacity` e `transform`, medidos pela rolagem da página. Cabe na primeira tela de 1024×768 a 1920×1080.
 - **Projetos:** foto encostada na borda, com quase a altura da tela, e contador grande (momento de assinatura nº 2).
 - **Capítulos de cor:** marfim, papel (Sobre), escuro (Mentoria), sálvia (Contato), marfim (Estante) e a foto de ponta a ponta no fechamento.
 - **Cabeçalhos:** rubrica discreta (sem "0X ——"), duas escalas de título, e revelação palavra a palavra só nos títulos-chave.

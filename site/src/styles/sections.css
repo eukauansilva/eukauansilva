@@ -1,25 +1,54 @@
 /* ==========================================================================
-   INÍCIO (HERO) — capa de revista
+   INÍCIO (HERO) — foto cobrindo a seção, texto centralizado
    ========================================================================== */
 .hero {
   position: relative;
+  z-index: 0;
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--header-h));
+  padding: calc(var(--header-h) + clamp(1.5rem, 0.5rem + 2.5vw, 3rem)) var(--gutter) clamp(2.5rem, 1.5rem + 2vw, 3.5rem);
+  display: grid;
+  place-items: center;
+  overflow: clip;
 }
 
-.hero__stage {
+/* as seções seguintes sobem por cima do topo enquanto ele esmaece */
+.hero ~ .section {
   position: relative;
-  display: grid;
-  padding-inline: var(--gutter);
-  padding-top: clamp(2rem, 1rem + 3vw, 3.5rem);
-  padding-bottom: 2.5rem;
-  gap: 2.5rem;
+  z-index: 1;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  will-change: opacity, transform;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 60%;
+  display: block;
+}
+
+/* véu marfim: garante a leitura do texto escuro sobre a foto clara */
+.hero__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 48%, color-mix(in srgb, var(--ivory) 78%, transparent) 0%, color-mix(in srgb, var(--ivory) 42%, transparent) 60%, color-mix(in srgb, var(--ivory) 8%, transparent) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--ivory) 65%, transparent) 0%, transparent 22%);
 }
 
 .hero__copy {
   position: relative;
-  z-index: 2;
   display: grid;
-  align-content: start;
-  min-width: 0;
+  justify-items: center;
+  text-align: center;
+  max-width: 68rem;
+  will-change: opacity, transform;
 }
 
 .hero__kicker {
@@ -32,25 +61,13 @@
 
 .hero__title {
   margin-top: 1.25rem;
-  /* a linha mais longa cabe em ~55% da largura: o título nunca invade a foto */
-  font-size: clamp(1.9rem, 1rem + 5.4vw, 8rem);
-  line-height: 0.92;
+  font-size: clamp(2.3rem, 0.6rem + min(5.2vw, 8.6svh), 7.6rem);
+  line-height: 0.94;
   letter-spacing: -0.035em;
-  font-variation-settings: 'SOFT' 100, 'WONK' 0;
 }
 
 .hero__line {
   display: block;
-  white-space: nowrap;
-}
-
-/* recuos editoriais: as linhas não começam todas na mesma margem */
-.hero__line--1 {
-  padding-left: 0.9em;
-}
-
-.hero__line--3 {
-  padding-left: 0.45em;
 }
 
 .hero__title em {
@@ -58,24 +75,21 @@
   color: var(--accent-strong);
 }
 
-.hero__bottom {
-  display: grid;
-  gap: 1.75rem;
-  margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
-  max-width: 30rem;
-}
-
 .hero__intro {
+  margin-top: clamp(1.25rem, 0.5rem + 2svh, 2.25rem);
+  max-width: 34rem;
   font-size: var(--step-1);
   line-height: 1.5;
-  color: var(--ink-2);
+  color: var(--ink);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 1rem 1.75rem;
+  margin-top: clamp(1.25rem, 0.5rem + 2svh, 2rem);
 }
 
 .hero__more {
@@ -85,10 +99,11 @@
 .hero__facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-  margin: 0;
+  justify-content: center;
+  gap: 0.75rem 2.5rem;
+  margin: clamp(1.5rem, 0.5rem + 2.5svh, 2.5rem) 0 0;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
 .hero__facts dt {
@@ -105,99 +120,18 @@
   font-size: var(--step-0);
 }
 
-/* Foto estática (celular / movimento reduzido): sangra até as bordas, topo em arco */
-.hero__photo--static {
-  margin: 0 calc(-1 * var(--gutter));
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 48vw 48vw 0 0;
-}
-
-.hero__photo--static img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% 50%;
-  display: block;
-}
-
-.hero__photo--static {
-  order: 2;
-}
-
 .hero__caption {
-  position: relative;
-  z-index: 2;
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1rem;
   font-size: 0.72rem;
   color: var(--ink-2);
 }
 
-@media (min-width: 900px) {
-  .hero__stage {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: stretch;
-    min-height: calc(100svh - var(--header-h));
+@media (min-width: 640px) {
+  .hero__line {
+    white-space: nowrap;
   }
-  .hero__photo--static {
-    order: 0;
-    grid-column: 2;
-    grid-row: 1;
-    margin: 0 calc(-1 * var(--gutter)) 0 0;
-    aspect-ratio: auto;
-    border-radius: 999px 999px 0 0;
-  }
-  .hero__caption {
-    position: absolute;
-    right: var(--gutter);
-    bottom: 1rem;
-  }
-}
-
-/* Cena fixada (desktop com movimento): a foto cobre a tela e é recortada por clip-path */
-.hero--scene {
-  height: 175vh;
-}
-
-.hero--scene .hero__stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 0;
-  padding-top: calc(var(--header-h) + clamp(1.5rem, 1rem + 2vw, 3rem));
-  grid-template-columns: minmax(0, 1fr);
-  overflow: hidden;
-}
-
-.hero--scene .hero__copy {
-  max-width: 57vw;
-}
-
-.hero__photo--scene {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  will-change: clip-path;
-}
-
-.hero__photo--scene img {
-  position: absolute;
-  max-width: none;
-  display: block;
-  transform-origin: 50% 50%;
-  will-change: transform;
-}
-
-.hero__shade {
-  position: absolute;
-  inset: 0;
-  background: var(--night);
-  pointer-events: none;
-}
-
-/* o cabeçalho fica por cima da cena; a cena começa sob ele */
-.hero--scene {
-  margin-top: calc(-1 * var(--header-h));
 }
 
 /* ==========================================================================
@@ -1200,4 +1134,19 @@
 
 section[tabindex='-1']:focus {
   outline: none;
+}
+
+/* Telas baixas (notebooks 1280×720): tudo do topo cabe na primeira tela */
+@media (min-width: 900px) and (max-height: 780px) {
+  .hero__title {
+    font-size: clamp(2.3rem, 0.6rem + min(5.2vw, 7.6svh), 7.6rem);
+  }
+  .hero__intro {
+    max-width: 44rem;
+    font-size: var(--step-0);
+  }
+  .hero__facts {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+  }
 }

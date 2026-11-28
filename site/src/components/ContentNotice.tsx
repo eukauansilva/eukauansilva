@@ -47,7 +47,16 @@ export function ContentNotice() {
       <button type="button" className="content-notice__toggle" aria-pressed={presenting} onClick={() => setPresenting((v) => !v)}>
         {presenting ? 'Mostrar destaques' : 'Ver sem destaques'}
       </button>
-      <button type="button" className="content-notice__close" onClick={() => setHidden(true)} aria-label="Ocultar aviso de conteúdo provisório">
+      <button
+        type="button"
+        className="content-notice__close"
+        onClick={() => {
+          setHidden(true);
+          // o layout sobe ~60px: pede às medições de rolagem (Motion/Lenis) que se refaçam
+          requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        }}
+        aria-label="Ocultar aviso de conteúdo provisório"
+      >
         ×
       </button>
     </aside>
