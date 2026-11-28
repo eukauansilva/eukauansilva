@@ -16,12 +16,14 @@ function Buy({
   variant = 'primary',
   label = 'Quero ler o livro',
   onMount = false,
+  toOffer = false,
 }: {
   variant?: 'primary' | 'light';
   label?: string;
   onMount?: boolean;
+  toOffer?: boolean;
 }) {
-  return <BuyButton variant={variant} label={label} onMount={onMount} />;
+  return <BuyButton variant={variant} label={label} onMount={onMount} toOffer={toOffer} />;
 }
 
 function BuyMeta({ guarantee = true }: { guarantee?: boolean }) {
@@ -111,7 +113,7 @@ export function LivroPage() {
                 </h1>
                 <p className="lp-hero__subtitle">{livro.subtitle}</p>
                 <div className="buy">
-                  <Buy onMount />
+                  <Buy onMount toOffer />
                   <BuyMeta />
                 </div>
               </div>
@@ -341,7 +343,7 @@ export function LivroPage() {
           </section>
 
           {/* ---------- 10. Oferta + garantia ---------- */}
-          <section className="lp-offer" aria-labelledby="lp-offer-title">
+          <section id="oferta" className="lp-offer" aria-labelledby="lp-offer-title">
             <div className="container lp-offer__grid">
               <div className="lp-offer__card">
                 <p className="lp-kicker">O livro</p>
@@ -366,7 +368,7 @@ export function LivroPage() {
                   <Tx>{livro.installments}</Tx>
                 </p>
                 <div className="buy buy--center">
-                  <Buy variant="light" />
+                  <Buy variant="light" label="Comprar pela Hotmart" />
                 </div>
                 <p className="lp-offer__payments">
                   <Tx>{livro.payments}</Tx>
@@ -439,7 +441,7 @@ export function LivroPage() {
                 </li>
               </ul>
               <div className="buy buy--center">
-                <Buy label="Quero começar a entender" />
+                <Buy label="Quero começar a entender" toOffer />
                 <BuyMeta guarantee={false} />
               </div>
             </div>

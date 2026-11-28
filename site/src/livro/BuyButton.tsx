@@ -17,12 +17,15 @@ export function BuyButton({
   variant = 'primary',
   size = 'lg',
   onMount = false,
+  toOffer = false,
 }: {
   label?: string;
   variant?: 'primary' | 'light';
   size?: 'lg' | 'md';
   /** true: entra ao carregar (botão do topo); false: entra ao aparecer na tela. */
   onMount?: boolean;
+  /** true: em vez de ir à Hotmart, rola até a seção de oferta (#oferta), com valor e benefícios. */
+  toOffer?: boolean;
 }) {
   const reduce = useReducedMotion();
   const fine = useMedia('(hover: hover) and (pointer: fine)');
@@ -43,8 +46,10 @@ export function BuyButton({
     my.set(0);
   };
 
-  const url = livro.hotmartUrl;
-  const linkProps = url
+  const url = toOffer ? '#oferta' : livro.hotmartUrl;
+  const linkProps = toOffer
+    ? { href: '#oferta' }
+    : url
     ? { href: url, target: '_blank', rel: 'noopener noreferrer' }
     : {
         role: 'link',
@@ -75,7 +80,7 @@ export function BuyButton({
           </svg>
         </span>
         <span className="buybtn__label">{label}</span>
-        <span className="buybtn__arrow" aria-hidden="true">
+        <span className={`buybtn__arrow${toOffer ? ' buybtn__arrow--down' : ''}`} aria-hidden="true">
           <span className="buybtn__arrow-track">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6" />
@@ -85,7 +90,8 @@ export function BuyButton({
             </svg>
           </span>
         </span>
-        {url && <span className="visually-hidden"> (abre a página de compra da Hotmart em nova aba)</span>}
+        {toOffer && <span className="visually-hidden"> (vai para o valor e os benefícios)</span>}
+        {url && !toOffer && <span className="visually-hidden"> (abre a página de compra da Hotmart em nova aba)</span>}
         {!url && <span className="visually-hidden"> (indisponível: link de compra ainda não configurado)</span>}
       </motion.a>
       {!url && __HAS_PLACEHOLDERS__ && (

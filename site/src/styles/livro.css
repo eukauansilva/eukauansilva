@@ -1273,3 +1273,21 @@
 .site-header.is-solid {
   background: color-mix(in srgb, var(--ivory) 97%, transparent);
 }
+
+/* botões que levam à oferta: a seta aponta para baixo e a troca acontece de cima para baixo */
+.buybtn__arrow--down .buybtn__arrow-track {
+  flex-direction: column;
+  width: auto;
+  height: 200%;
+  transform: translateY(-25%);
+}
+
+.buybtn__arrow--down .buybtn__arrow-track svg {
+  rotate: 90deg;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .buybtn:hover .buybtn__arrow--down .buybtn__arrow-track {
+    transform: translateY(25%);
+  }
+}
