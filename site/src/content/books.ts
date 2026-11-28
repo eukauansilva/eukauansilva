@@ -27,6 +27,8 @@ export type Book = {
   stores: Store[];
   /** Texto exibido enquanto não houver link de compra verificado. */
   storeHint?: string;
+  /** Página dedicada ao livro (landing page). */
+  page?: string;
   /** Tom da capa provisória (apenas visual). */
   tone?: 'sand' | 'olive' | 'clay' | 'ink';
 };
@@ -43,6 +45,8 @@ export const books: Book[] = [
     /** Venda pela Hotmart: preencha com o link do produto, ex.: [{ label: 'Hotmart', href: 'https://pay.hotmart.com/...' }]. */
     stores: [],
     storeHint: 'Venda pela Hotmart — [[link a confirmar]]',
+    /** Página de venda do livro neste site. */
+    page: 'livro.html',
     tone: 'olive',
   },
   {

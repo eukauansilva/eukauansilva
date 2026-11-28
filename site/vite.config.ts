@@ -20,6 +20,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         privacidade: resolve(import.meta.dirname, 'politica-de-privacidade.html'),
+        livro: resolve(import.meta.dirname, 'livro.html'),
       },
     },
   },

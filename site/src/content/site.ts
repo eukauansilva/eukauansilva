@@ -91,9 +91,9 @@ export const services = [
   },
   {
     title: 'Livro autoral',
-    text: 'À venda pela Hotmart.',
-    href: '#loja',
-    cta: 'Ver o livro',
+    text: 'Sobre o transtorno de personalidade narcisista. À venda pela Hotmart.',
+    href: 'livro.html',
+    cta: 'Conhecer o livro',
   },
 ];
 

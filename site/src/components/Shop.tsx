@@ -136,6 +136,12 @@ function BookCard({ book }: { book: Book }) {
         )}
         {book.price && <p className="book__price">{book.price}</p>}
         <div className="book__actions">
+          {book.page && (
+            <a className="button button--small" href={book.page}>
+              Conhecer o livro
+              <ArrowUpRight size={15} />
+            </a>
+          )}
           {book.stores.length > 0 ? (
             book.stores.map((s) => (
               <a

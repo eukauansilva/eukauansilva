@@ -26,6 +26,9 @@ if (noStore) found.push(`src/content/books.ts  ${noStore} livro(s) sem link de c
 if (/links: \[\] as Link\[\]/.test(site)) found.push('src/content/site.ts  about.links vazio (opcional: Lattes, LinkedIn)');
 if (/social: \[\] as Link\[\]/.test(site)) found.push('src/content/site.ts  contact.social vazio (opcional)');
 
+const livroSrc = readFileSync('src/content/livro.ts', 'utf8');
+if (/reviewed: false/.test(livroSrc)) found.push('src/content/livro.ts  copy da página do livro ainda não revisada pela autora (reviewed: false)');
+
 if (found.length) {
   console.log(`\n${found.length} item(ns) de conteúdo a confirmar:\n`);
   console.log(found.map((l) => '  • ' + l).join('\n'));

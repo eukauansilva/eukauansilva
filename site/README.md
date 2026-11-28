@@ -43,6 +43,34 @@ VITE_CONTACT_ENDPOINT=https://formspree.io/f/abcdwxyz
 
 O campo `_subject` define o assunto do e-mail ("Novo contato pelo site — …"), e o campo `email` vira o "responder para". Se preferir outro serviço, troque `contact.emailProvider` em `src/content/site.ts`, porque a Política de Privacidade cita esse nome.
 
+## Página de venda do livro (`livro.html`)
+
+É uma landing page dedicada ao livro autoral, sobre o transtorno de personalidade narcisista. O conteúdo fica em `src/content/livro.ts`, a página em `src/livro/LivroPage.tsx` e os estilos em `src/styles/livro.css`. O site leva até ela por "Conhecer o livro", em "Com o que trabalho" e na Estante.
+
+A estrutura segue a lógica de venda, respondendo às objeções sem pressionar:
+
+1. Promessa clara.
+2. Identificação, com situações reconhecíveis e o aviso de que isso não é diagnóstico.
+3. Benefícios.
+4. Sumário.
+5. Para quem é e para quem não é. O filtro honesto aumenta a confiança.
+6. Autora, com CRP.
+7. Perguntas frequentes, que respondem às objeções: "já li na internet", "substitui terapia?", "serve para diagnosticar alguém?", "e se eu não gostar?", entrega, pagamento, exterior e discrição.
+8. Garantia de 7 dias (direito de arrependimento, CDC, art. 49) e chamada final.
+9. Contatos de segurança: 190, 180 e CVV 188.
+
+O que ficou de fora de propósito:
+- **Sem promessa de cura ou de resultado.**
+- **Sem depoimentos:** o CFP restringe o uso de depoimentos na publicidade de psicólogos. Confirme com o CRP antes de incluir qualquer avaliação de leitores.
+- **Sem escassez falsa ou contagem regressiva.**
+- **Sem incentivo a "diagnosticar" outras pessoas.**
+
+**Antes de publicar:**
+- Preencha `hotmartUrl`. Sem ele, não aparece botão de compra, só um marcador.
+- Preencha título, preço, formato, páginas, sumário e a capa (`cover.src`).
+- Peça à autora para revisar a copy com o conteúdo real do livro e só então marque `reviewed: true`. Enquanto isso, uma faixa "Copy a revisar" aparece na página e o `check:content` acusa a pendência.
+- A copy foi escrita para quem **convive ou conviveu com alguém com traços narcisistas**. Se o público do livro for outro, ajuste.
+
 ## Onde editar o conteúdo
 
 | Arquivo | O que contém |
