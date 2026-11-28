@@ -1,0 +1,11 @@
+// Publicação no Cloudflare (Workers com arquivos estáticos).
+// O build gera o site em site/dist; este arquivo só diz ao Cloudflare onde ele está.
+{
+  "name": "eukauansilva",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./site/dist",
+    // Serve /livro para livro.html e redireciona /livro.html -> /livro.
+    "html_handling": "auto-trailing-slash"
+  }
+}
